@@ -188,7 +188,9 @@
       "javanese": "Javanese",
       "roman": "Roman",
       "african": "African",
-      "norse": "Norse"
+      "norse": "Norse",
+      "persian_islamic": "Persian/Islamic",
+      "turkish": "Turkish"
     },
     "browse": "Sources",
     "candidatesTab": "Candidates",

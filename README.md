@@ -142,15 +142,33 @@ send it to a friend, or contribute it here. Import merges; it never silently del
 
 ## The corpus
 
-45 numbers from 12 sources across five civilisations, each with provenance and an evidence level.
+70 numbers from 25 sources across 11 civilisations, each with provenance and an evidence level.
 
 | Civilisation | Sources | Example numbers |
 |---|---|---|
 | Greek | Pythagorean tradition, Plato's *Timaeus* 35b–36b | 1, 2, 3, 4, 8, 9, 27; ratios 2:1, 3:2, 4:3, 9:8, 256:243 |
+| Chinese | Guanzi *Diyuan*, Lüshi Chunqiu, Marquis Yi bells (433 BCE) | 12 lü, pentatonic 5, huangzhong 81; ratios 2:3, 4:3 |
+| Persian/Islamic | Al-Fārābī, al-Urmawī's *Kitāb al-Adwār*, Ibn Sīnā, Ikhwān al-Ṣafā' | 12 shudūd, 6 awāzāt, 23 superparticular intervals; 27:22, 39:32 |
+| Turkish | Cantemir c. 1700, Arel–Ezgi–Uzdilek (1930s), Orkhon inscriptions | 53 commas, 24 perde, 9-comma tanini |
 | Mesopotamian | Sexagesimal system, Sumerian temple hymns (ETCSL) | 60, 12, 6, 360, 7 |
 | Egyptian | Pyramid Texts, Book of the Dead spell 125, sistrum | 42, 9 (Ennead), 4, 3 |
 | Vedic | Rigveda, Gayatri metre, Nāṭyaśāstra | 24, 10, 7 svara, 22 śruti, 108 |
 | Hebrew | Tanakh counts, gematria | 7, 12, 40, 70, 26, 18 |
+| Javanese | Deśawarṇana (1365), Ellis 1885 measurements | gong named explicitly; slendro 5, pelog 7 |
+| Mesoamerican | Long Count inscriptions, Dresden Codex | 260, 365, 52, 20, 13, 819 — **calendrical, not musical** |
+
+### Counterexamples
+
+The corpus also records findings that argue *against* the project's own assumptions:
+
+- **Javanese tuning has no standard.** Each gamelan has its own *embat*; instruments from different sets cannot be played together, and the intervals are not built from small-integer ratios at all.
+- **The Maya had deep numeracy and no pitch theory.** No notation, no tuning system, no documented number–sound relationship survives. A civilisation can be profoundly numerate without ever connecting number to music.
+- **No medieval Islamic theorist proposed 24-EDO.** Al-Fārābī gives the neutral third as 27:22, Ibn Sīnā as 39:32 — 12 cents apart. Under 24-EDO it would be 350 cents for both. The quarter-tone system is a 19th-century development.
+- **Turkey's 53-comma system is from the 1930s.** Universally taught as *the* Turkish system, it was formalised by Arel, Ezgi and Uzdilek and applied retroactively; Ottoman sources do not state it.
+- **Chinese bells predate Chinese texts.** The Marquis Yi bells (433 BCE) carry inscribed pitch names older than every surviving text on the subject — theory may have followed the instruments.
+- **Al-Urmawī's clean ratios did not describe real practice.** Owen Wright judges the Systematist scale "does not provide an accurate account of the intervals then in use."
+
+These are shown in the app above the sources they belong to, not buried.
 
 Modern claims (174–963 Hz, 432 Hz) are in the corpus too — tagged `speculative`, scoring zero
 historical points. They are candidates, not premises.

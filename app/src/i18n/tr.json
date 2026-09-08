@@ -188,7 +188,9 @@
       "javanese": "Cava",
       "roman": "Roma",
       "african": "Afrika",
-      "norse": "İskandinav"
+      "norse": "İskandinav",
+      "persian_islamic": "Pers/İslam",
+      "turkish": "Türk"
     },
     "browse": "Kaynaklar",
     "candidatesTab": "Adaylar",

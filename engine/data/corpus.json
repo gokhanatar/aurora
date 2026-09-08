@@ -162,6 +162,69 @@
       "language": "Classic Maya",
       "provenance": "Calendrical and astronomical only. NO documented Maya number-pitch theory exists.",
       "citation": "Quirigua Stela C (13.0.0.0.0); Dresden Codex pp. 24, 46-58"
+    },
+    {
+      "source_id": "ISL-FARABI",
+      "civilization": "persian_islamic",
+      "date_range": "c. 872–950 CE",
+      "title": "Al-Fārābī, Kitāb al-Mūsīqā al-Kabīr (The Great Book of Music)",
+      "language": "Arabic",
+      "provenance": "WARNING: al-Fārābī states ratios VERBALLY in prose. The numeric fractions (27:22, 88:81, 17:18) appear in Khashaba's 1967 editorial footnotes, not in the medieval text. A ratio printed in that edition is not automatically 'al-Fārābī says X'. 81:68 has zero hits in the Arabic — do not attribute it to him.",
+      "citation": "Khashaba (ed.) 1967; d'Erlanger, La Musique Arabe vols. 1–2 (vol. 2 contains Book III plus Ibn Sīnā)"
+    },
+    {
+      "source_id": "ISL-URMAWI",
+      "civilization": "persian_islamic",
+      "date_range": "c. 1216–1294 CE",
+      "title": "Ṣafī al-Dīn al-Urmawī, Kitāb al-Adwār (Book of Cycles)",
+      "language": "Arabic",
+      "provenance": "Al-Urmawī gives a MONOCHORD PROCEDURE and abjad notation (Adwār ch. 2, BM MS Or. 136 ff. 4–4v). The famous '17' is Owen Wright's expository summary, never a quotation. Wright's own verdict: the Systematist scale 'does not provide an accurate account of the intervals then in use' — al-Urmawī distorted practice to fit a rational system.",
+      "citation": "Owen Wright, The Modal System of Arab and Persian Music AD 1250-1300 (SOAS thesis 1969, DOI 10.25501/soas.00029733)"
+    },
+    {
+      "source_id": "ISL-IBNSINA",
+      "civilization": "persian_islamic",
+      "date_range": "980–1037 CE",
+      "title": "Ibn Sīnā (Avicenna), music sections of Kitāb al-Shifā' and Jawāmi'",
+      "language": "Arabic",
+      "provenance": "His 23 intervals are all superparticular and involve primes 5, 7, 11, 13, 19, 31 — he goes well beyond the 3-limit Pythagorean frame.",
+      "citation": "d'Erlanger, La Musique Arabe vol. 2"
+    },
+    {
+      "source_id": "ISL-IKHWAN",
+      "civilization": "persian_islamic",
+      "date_range": "10th c. CE",
+      "title": "Ikhwān al-Ṣafā' (Brethren of Purity), Epistle 5: On Music",
+      "language": "Arabic",
+      "provenance": "The four-string 'ūd correspondences to elements and humours ARE explicit (two sets). Seasons and colours are NOT in the text — any such table is a later interpretation.",
+      "citation": "Owen Wright (trans.), Epistles of the Brethren of Purity: On Music (OUP/IIS 2010, ISBN 978-0-19-959398-9)"
+    },
+    {
+      "source_id": "TUR-AEU",
+      "civilization": "turkish",
+      "date_range": "1930s–1940s (formalised); applied retroactively to Ottoman practice",
+      "title": "Arel–Ezgi–Uzdilek system — the 53-comma (Holdrian) division of the octave",
+      "language": "Turkish",
+      "provenance": "A 20th-CENTURY FORMALISATION, not an Ottoman-era statement. Hüseyin Sadeddin Arel, Suphi Ezgi and Salih Murat Uzdilek codified it; it is now the standard teaching framework and is routinely projected backwards onto earlier practice. The 53 division is Pythagorean in origin: 53 fifths ≈ 31 octaves.",
+      "citation": "Arel, Türk Musikisi Nazariyatı Dersleri; Ezgi, Nazarî ve Amelî Türk Musikisi; see also Rauf Yekta Bey's 1922 Lavignac article for the earlier state of theory"
+    },
+    {
+      "source_id": "TUR-CANTEMIR",
+      "civilization": "turkish",
+      "date_range": "c. 1700",
+      "title": "Kantemiroğlu (Dimitrie Cantemir), Kitâbu İlmi'l-Mûsîkî",
+      "language": "Ottoman Turkish",
+      "provenance": "Primary Ottoman-era source with its own notation system. Predates the 53-comma framework by two centuries.",
+      "citation": "Kitâbu İlmi'l-Mûsîkî 'alâ vechi'l-hurûfât; Walter Feldman, Music of the Ottoman Court"
+    },
+    {
+      "source_id": "TUR-ORKHON",
+      "civilization": "turkish",
+      "date_range": "8th c. CE",
+      "title": "Orkhon inscriptions — the oldest substantial Turkic texts",
+      "language": "Old Turkic",
+      "provenance": "NEGATIVE FINDING, confirmed across three sources: the inscriptions contain no music content and no number-music relationship. Recorded here because a documented absence is evidence too.",
+      "citation": "Orkhon inscriptions (Kül Tigin, Bilge Kağan, Tonyukuk)"
     }
   ],
   "numbers": [
@@ -644,6 +707,86 @@
       "context": "The 819-day count = 7 × 13 × 9 (Yaxchilan Lintel 30)",
       "extraction": "explicit",
       "evidence_level": "direct"
+    },
+    {
+      "number_id": "N-ISL-17",
+      "source_id": "ISL-URMAWI",
+      "value": 17,
+      "context": "The '17-note gamut'. NOT stated in al-Urmawī's text — it is Owen Wright's expository count of the monochord procedure's output. A DIFFERENT 17 does appear as an enumerated list: 17 octave scales in use (16 in the Adwār + 1 in the Sharafiyya). Do not conflate the two.",
+      "extraction": "computed",
+      "evidence_level": "interpretive"
+    },
+    {
+      "number_id": "N-ISL-12",
+      "source_id": "ISL-URMAWI",
+      "value": 12,
+      "context": "The 12 shudūd, grouped by al-Urmawī himself with 6 awāzāt. Quṭb al-Dīn later discarded this grouping.",
+      "extraction": "explicit",
+      "evidence_level": "direct"
+    },
+    {
+      "number_id": "N-ISL-6",
+      "source_id": "ISL-URMAWI",
+      "value": 6,
+      "context": "The 6 awāzāt, paired with the 12 shudūd",
+      "extraction": "explicit",
+      "evidence_level": "direct"
+    },
+    {
+      "number_id": "N-ISL-4",
+      "source_id": "ISL-IKHWAN",
+      "value": 4,
+      "context": "The four 'ūd strings, mapped to the four elements and four humours — both correspondences explicit in Epistle 5",
+      "extraction": "explicit",
+      "evidence_level": "direct"
+    },
+    {
+      "number_id": "N-ISL-23",
+      "source_id": "ISL-IBNSINA",
+      "value": 23,
+      "context": "Ibn Sīnā's 23 superparticular intervals, involving primes 5, 7, 11, 13, 19, 31",
+      "extraction": "counted",
+      "evidence_level": "direct"
+    },
+    {
+      "number_id": "N-TUR-53",
+      "source_id": "TUR-AEU",
+      "value": 53,
+      "context": "Commas per octave in the Arel-Ezgi-Uzdilek system. 1200/53 ≈ 22.64 cents each. NOT an Ottoman-era number — a 1930s formalisation applied retroactively.",
+      "extraction": "computed",
+      "evidence_level": "interpretive"
+    },
+    {
+      "number_id": "N-TUR-24",
+      "source_id": "TUR-AEU",
+      "value": 24,
+      "context": "Perde (pitch) count in the Arel-Ezgi-Uzdilek system",
+      "extraction": "computed",
+      "evidence_level": "interpretive"
+    },
+    {
+      "number_id": "N-TUR-9",
+      "source_id": "TUR-AEU",
+      "value": 9,
+      "context": "Tanini (whole tone) = 9 commas in the AEU accidental scheme; bakiye 4, küçük mücennep 5, büyük mücennep 8",
+      "extraction": "computed",
+      "evidence_level": "interpretive"
+    },
+    {
+      "number_id": "N-TUR-4",
+      "source_id": "TUR-CANTEMIR",
+      "value": 4,
+      "context": "Dörtlü (tetrachord) as a makam building block",
+      "extraction": "explicit",
+      "evidence_level": "interpretive"
+    },
+    {
+      "number_id": "N-TUR-5",
+      "source_id": "TUR-CANTEMIR",
+      "value": 5,
+      "context": "Beşli (pentachord) as a makam building block",
+      "extraction": "explicit",
+      "evidence_level": "interpretive"
     }
   ],
   "ratios": [
@@ -761,6 +904,39 @@
       ],
       "derivation": "Explicit; alternates with 2/3 to generate the twelve lü",
       "evidence_level": "direct"
+    },
+    {
+      "ratio_id": "R-27-22",
+      "numerator": 27,
+      "denominator": 22,
+      "label": "neutral third per al-Fārābī (354.5 cents)",
+      "source_ids": [
+        "ISL-FARABI"
+      ],
+      "derivation": "Appears as a numeral in Khashaba's editorial apparatus; al-Fārābī's own text gives it verbally. Classified interpretive for that reason.",
+      "evidence_level": "interpretive"
+    },
+    {
+      "ratio_id": "R-39-32",
+      "numerator": 39,
+      "denominator": 32,
+      "label": "neutral third per Ibn Sīnā (342.5 cents)",
+      "source_ids": [
+        "ISL-IBNSINA"
+      ],
+      "derivation": "Differs from al-Fārābī's by ~12 cents — the divergence is itself the evidence that no equal grid existed",
+      "evidence_level": "interpretive"
+    },
+    {
+      "ratio_id": "R-64-27-IKHWAN",
+      "numerator": 64,
+      "denominator": 27,
+      "label": "'ūd string thickness span 64:48:36:27 — three exact 4:3 steps",
+      "source_ids": [
+        "ISL-IKHWAN"
+      ],
+      "derivation": "Verified: 64:48, 48:36 and 36:27 are each exactly 4:3",
+      "evidence_level": "direct"
     }
   ],
   "popular_modern_claims": [
@@ -848,6 +1024,63 @@
       ],
       "citation": "Bagley, Proc. British Academy 131 (2005)",
       "evidence_level": "direct"
+    },
+    {
+      "id": "CE-ISL-NO24",
+      "civilization": "persian_islamic",
+      "claim": "No medieval Islamic theorist proposed a 24-tone equal division. The 24-tone quarter-tone system is a 19th-century development, systematised for Arab music by Mīkhā'īl Mishāqa (with documented priority to Heinrich Richter, 1823) and formally adopted at the Cairo Congress of 1932.",
+      "why_it_matters": "This is the single most widely repeated false attribution in the field — 24-EDO is routinely credited to medieval Arabic theory. The disproof is arithmetic: al-Fārābī gives the neutral third as 27:22 (354.5 cents), Ibn Sīnā as 39:32 (342.5 cents). Under 24-EDO that interval would be a fixed 350 cents for everyone. Two theorists disagreeing by 12 cents proves no equal grid existed. The Cairo Congress described its own decision as 'substituting an equal-tempered system for the traditional non-tempered system' — in its own words, a break with tradition, not a continuation.",
+      "source_ids": [
+        "ISL-FARABI",
+        "ISL-IBNSINA"
+      ],
+      "citation": "Maalouf, 'Mīkhā'īl Mishāqa: Virtual Founder of the Twenty-Four Equal Quartertone Scale', JAOS 123(4) 2003, DOI 10.2307/3589971; Rushton, New Grove",
+      "evidence_level": "direct"
+    },
+    {
+      "id": "CE-ISL-DISTORTED",
+      "civilization": "persian_islamic",
+      "claim": "Owen Wright, the leading scholar of the period, judges that al-Urmawī's rational scale 'does not provide an accurate account of the intervals then in use' — the theorist distorted actual practice to fit a tidy mathematical system.",
+      "why_it_matters": "A cautionary case for this entire corpus. When a historical theorist writes down clean ratios, those ratios may describe the theory the author wanted rather than the music people played. Written numbers are evidence of what someone believed, not automatically of what was heard.",
+      "source_ids": [
+        "ISL-URMAWI"
+      ],
+      "citation": "Owen Wright, The Modal System of Arab and Persian Music AD 1250-1300 (SOAS 1969)",
+      "evidence_level": "direct"
+    },
+    {
+      "id": "CE-TUR-53MODERN",
+      "civilization": "turkish",
+      "claim": "The 53-comma division of the octave, universally taught as 'the' Turkish system, is a 1930s-40s formalisation by Arel, Ezgi and Uzdilek. It is not stated in Ottoman-era theoretical sources and is applied to them retroactively.",
+      "why_it_matters": "A living tradition can acquire a precise mathematical framework centuries after the music itself, and that framework then gets read back into the past as though it had always been there. Anyone searching Ottoman sources for '53' will not find it. This is exactly the kind of retroactive projection this corpus exists to catch — and it happens inside serious academic traditions, not only in fringe literature.",
+      "source_ids": [
+        "TUR-AEU",
+        "TUR-CANTEMIR"
+      ],
+      "citation": "Arel-Ezgi-Uzdilek codification, 1930s-40s; compare Cantemir c. 1700 and Rauf Yekta Bey 1922",
+      "evidence_level": "direct"
+    },
+    {
+      "id": "CE-TUR-IDEOLOGY",
+      "civilization": "turkish",
+      "claim": "Ahmed Adnan Saygun's 1936 thesis on Turkish pentatonicism was written under the Sun-Language Theory and the Turkish History Thesis — two officially promoted nationalist doctrines now discredited.",
+      "why_it_matters": "A self-documented case of ideology shaping musicological claims about antiquity. Related unsupported claims circulate widely: that the kopuz 'dates to 6000 BC', and that the 12 makams derive from the 12 animals of the Turkic calendar. Neither has a source. Meanwhile the Orkhon inscriptions — the oldest substantial Turkic texts — contain no music content at all.",
+      "source_ids": [
+        "TUR-ORKHON"
+      ],
+      "citation": "Saygun 1936; the ideological context is stated in Turkish-language reference material itself",
+      "evidence_level": "direct"
+    },
+    {
+      "id": "CE-FARABI-ATTRIBUTION",
+      "civilization": "persian_islamic",
+      "claim": "Al-Fārābī's ethnic attribution is genuinely contested and the earliest sources conflict. Ibn Abī Uṣaybi'a (d. 1270) says Persian descent; Ibn Khallikān (d. 1282) says Turkic parents; al-Shahrazūrī (c. 1288) says a Persian family. Every one of these was written some 330 years after his death.",
+      "why_it_matters": "He is claimed by Turkic, Persian and Arab traditions alike. Gutas argues the nisba 'al-Turk' was added by Ibn Khallikān and that al-Fārābī glosses in Persian, Sogdian and Greek but not Turkish; Bosworth notes such figures have been 'attached by over enthusiastic Turkish scholars to their race', while the Persian case rests on equally late testimony. The placename Farab settles nothing — it is itself Persian. This corpus files him under Persian/Islamic because that is where the musicological literature files him, not because the question is settled.",
+      "source_ids": [
+        "ISL-FARABI"
+      ],
+      "citation": "Ibn Abī Uṣaybi'a; Ibn Khallikān; al-Shahrazūrī; Gutas via Encyclopaedia Iranica; C.E. Bosworth",
+      "evidence_level": "interpretive"
     }
   ]
 }
