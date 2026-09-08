@@ -208,7 +208,10 @@
     "corpusIntro": "Her sayı nereden geldiğiyle birlikte saklanır. Antik metinler sayı içerir, Hz değil — frekansa dönüşüm her zaman 'türev' olarak etiketlenir.",
     "toFrequency": "Frekansa çevir",
     "wrongEntry": "Bu kayıt yanlış mı?",
-    "wrongEntryHelp": "Kanıt seviyesi ya da atıf hatalıysa GitHub'da bildir — düzeltme gerçek bir katkıdır."
+    "wrongEntryHelp": "Kanıt seviyesi ya da atıf hatalıysa GitHub'da bildir — düzeltme gerçek bir katkıdır.",
+    "counterexample": "Karşı örnek",
+    "counterexampleIntro": "Bu bulgu projenin varsayımına karşı çıkıyor. Saklamıyoruz — aracın dürüst olması için gösteriyoruz.",
+    "whyItMatters": "Neden önemli"
   },
   "sequence": {
     "title": "Akustik Protokol",

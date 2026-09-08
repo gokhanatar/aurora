@@ -208,7 +208,10 @@
     "corpusIntro": "Every number is stored with where it came from. Ancient texts contain numbers, not hertz — any conversion to frequency is always tagged 'derived'.",
     "toFrequency": "Convert to frequency",
     "wrongEntry": "Is this entry wrong?",
-    "wrongEntryHelp": "If the evidence level or citation is off, report it on GitHub — a correction is a real contribution."
+    "wrongEntryHelp": "If the evidence level or citation is off, report it on GitHub — a correction is a real contribution.",
+    "counterexample": "Counterexample",
+    "counterexampleIntro": "This finding argues against the project's own assumption. We show it rather than hide it — that is what makes the tool honest.",
+    "whyItMatters": "Why it matters"
   },
   "sequence": {
     "title": "Acoustic Protocol",

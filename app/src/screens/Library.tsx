@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { deriveFrequency } from "../core/math";
 import { scoreFrequency } from "../core/scoring";
-import { CIVILIZATIONS, NUMBERS, civilizationOf, corpusStats, seedCandidates, summarizeCivilization } from "../data/corpus";
+import { CIVILIZATIONS, NUMBERS, civilizationOf, corpusStats, counterexamplesFor, seedCandidates, summarizeCivilization } from "../data/corpus";
 import { candidates } from "../data/repo";
 import type { Candidate, HypothesisStatus, Origin } from "../data/types";
 import { Badge, Note } from "../components/Common";
@@ -106,6 +106,7 @@ const CorpusBrowser = ({ onPick }: { onPick: (hz: number) => void }) => {
   const { t } = useTranslation();
   const [civ, setCiv] = useState<string>(CIVILIZATIONS[0] ?? "greek");
   const summary = useMemo(() => summarizeCivilization(civ), [civ]);
+  const counters = useMemo(() => counterexamplesFor(civ), [civ]);
 
   /** Sayıyı duyulabilir aralığa oktav kaydırarak frekansa çevirir — her zaman 'türev'. */
   const toFrequency = (value: number) => {
@@ -126,6 +127,21 @@ const CorpusBrowser = ({ onPick }: { onPick: (hz: number) => void }) => {
           </button>
         ))}
       </div>
+
+      {counters.map((ce) => (
+        <div key={ce.id} className="card counterexample">
+          <div className="row between">
+            <h3 style={{ margin: 0 }}>⚠ {t("library.counterexample")}</h3>
+            <Badge kind={ce.evidenceLevel} />
+          </div>
+          <div style={{ fontSize: 14, margin: "8px 0", lineHeight: 1.5 }}>{ce.claim}</div>
+          <div className="muted" style={{ fontSize: 12, marginBottom: 6 }}>
+            <strong>{t("library.whyItMatters")}:</strong> {ce.whyItMatters}
+          </div>
+          <div className="muted" style={{ fontSize: 11 }}>{ce.citation}</div>
+          <Note>{t("library.counterexampleIntro")}</Note>
+        </div>
+      ))}
 
       {summary.sources.map((src) => {
         const nums = summary.numbers.filter((n) => n.sourceId === src.sourceId);

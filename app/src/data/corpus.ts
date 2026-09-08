@@ -8,6 +8,19 @@ interface RawCorpus {
   numbers: Array<{ number_id: string; source_id: string; value: number; context: string; extraction: string; evidence_level: string }>;
   ratios: Array<{ ratio_id: string; numerator: number; denominator: number; label: string; source_ids: string[]; evidence_level: string }>;
   popular_modern_claims: Array<{ hz: number; claimed_purpose: string; evidence_level: string }>;
+  counterexamples?: Array<{ id: string; civilization: string; claim: string; why_it_matters: string; source_ids: string[]; citation: string; evidence_level: string }>;
+}
+
+/** Projenin kendi varsayımlarına karşı çıkan belgelenmiş bulgular.
+ *  Bunları saklamak değil göstermek, aracın işe yaramasının şartı. */
+export interface Counterexample {
+  id: string;
+  civilization: string;
+  claim: string;
+  whyItMatters: string;
+  sourceIds: string[];
+  citation: string;
+  evidenceLevel: EvidenceLevel;
 }
 const data = raw as unknown as RawCorpus;
 
@@ -15,6 +28,13 @@ export const SOURCES: CorpusSource[] = data.sources.map((s) => ({ sourceId: s.so
 export const NUMBERS: CorpusNumber[] = data.numbers.map((n) => ({ numberId: n.number_id, sourceId: n.source_id, value: n.value, context: n.context, extraction: n.extraction as CorpusNumber["extraction"], evidenceLevel: n.evidence_level as EvidenceLevel }));
 export const RATIOS: CorpusRatio[] = data.ratios.map((r) => ({ ratioId: r.ratio_id, numerator: r.numerator, denominator: r.denominator, label: r.label, sourceIds: r.source_ids, evidenceLevel: r.evidence_level as EvidenceLevel }));
 export const POPULAR = data.popular_modern_claims;
+export const COUNTEREXAMPLES: Counterexample[] = (data.counterexamples ?? []).map((x) => ({
+  id: x.id, civilization: x.civilization, claim: x.claim, whyItMatters: x.why_it_matters,
+  sourceIds: x.source_ids, citation: x.citation, evidenceLevel: x.evidence_level as EvidenceLevel,
+}));
+
+export const counterexamplesFor = (civ: string): Counterexample[] =>
+  COUNTEREXAMPLES.filter((c) => c.civilization === civ);
 
 export const sourceById = (id: string) => SOURCES.find((s) => s.sourceId === id);
 export const civilizationOf = (sourceId: string) => sourceById(sourceId)?.civilization ?? "modern";
