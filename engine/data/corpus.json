@@ -1028,13 +1028,13 @@
     {
       "id": "CE-ISL-NO24",
       "civilization": "persian_islamic",
-      "claim": "No medieval Islamic theorist proposed a 24-tone equal division. The 24-tone quarter-tone system is a 19th-century development, systematised for Arab music by Mīkhā'īl Mishāqa (with documented priority to Heinrich Richter, 1823) and formally adopted at the Cairo Congress of 1932.",
+      "claim": "No medieval Islamic theorist proposed a 24-tone equal division. The quarter-tone system is 19th century: Heinrich Richter published it in 1823, some seventeen years before Mīkhā'īl Mishāqa, who is usually credited. Mishāqa himself said his teacher al-'Aṭṭār was 'one of many already familiar' with it — hence Maalouf's deliberately hedged title, 'Virtual Founder'. It was formally adopted at the Cairo Congress of 1932.",
       "why_it_matters": "This is the single most widely repeated false attribution in the field — 24-EDO is routinely credited to medieval Arabic theory. The disproof is arithmetic: al-Fārābī gives the neutral third as 27:22 (354.5 cents), Ibn Sīnā as 39:32 (342.5 cents). Under 24-EDO that interval would be a fixed 350 cents for everyone. Two theorists disagreeing by 12 cents proves no equal grid existed. The Cairo Congress described its own decision as 'substituting an equal-tempered system for the traditional non-tempered system' — in its own words, a break with tradition, not a continuation.",
       "source_ids": [
         "ISL-FARABI",
         "ISL-IBNSINA"
       ],
-      "citation": "Maalouf, 'Mīkhā'īl Mishāqa: Virtual Founder of the Twenty-Four Equal Quartertone Scale', JAOS 123(4) 2003, DOI 10.2307/3589971; Rushton, New Grove",
+      "citation": "Maalouf, 'Mīkhā'īl Mishāqa: Virtual Founder of the Twenty-Four Equal Quartertone Scale', JAOS 123(4) 2003, DOI 10.2307/3589971; Richter 1823 priority per Rushton, New Grove",
       "evidence_level": "direct"
     },
     {
