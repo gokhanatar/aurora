@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Python motoru ile TypeScript motorunun aynı formülleri aynı sonuçla ürettiğini doğrular.
+# Verifies that the Python engine and the TypeScript engine compute the same formulas with the same results.
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT/engine" && . .venv/bin/activate

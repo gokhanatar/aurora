@@ -12,7 +12,7 @@ const mulberry = (seed: number) => () => { let t = (seed += 0x6d2b79f5); t = Mat
 const shuffle = <T,>(xs: T[], rng: () => number): T[] => { const a = [...xs]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rng() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const blank = (): Outcome => ({ energy: 5, calm: 5, focus: 5, motivation: 5, sleepiness: 5, restlessness: 5 });
 
-/** Randomize sıra + anonim etiket (A,B,C…). Gerçek stimulus sadece unblind sonrası görünür. */
+/** Randomized order + anonymous labels (A,B,C…). The real stimulus is visible only after unblinding. */
 export const makeTrials = (study: Study): Trial[] => {
   const rng = mulberry(study.seed);
   const out: Trial[] = [];
@@ -63,7 +63,7 @@ export const Experiment = () => {
   const checks = prereg(draft);
   const ready = Object.entries(checks).filter(([k]) => k !== "analysis_code_frozen_before_unblinding").every(([, v]) => v);
 
-  // Güç analizi: tasarım dondurulmadan ÖNCE hesaplanır — yetersiz güç kullanıcıya gösterilir.
+  // Power analysis: computed BEFORE the design is frozen — insufficient power is shown to the user.
   const trialMinutes = useMemo(() => {
     const picked = protocols.filter((p) => chosen.includes(p.id));
     if (!picked.length) return 10;

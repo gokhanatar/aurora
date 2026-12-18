@@ -1,4 +1,4 @@
-"""Sequence Engine — frekans + süre + sıra + tekrar → akustik protokol (stimulus fingerprint)."""
+"""Sequence Engine — frequency + duration + order + repetition → acoustic protocol (stimulus fingerprint)."""
 from __future__ import annotations
 
 import hashlib
@@ -31,7 +31,7 @@ def build(freqs: list[float], minutes: list[float], gap_s: float = 0.5, repetiti
 
 def protocol_set(freqs: list[float], minutes: list[float] = list(FIBONACCI_MIN), seed: int = 0,
                  lo: float = 100.0, hi: float = 1000.0) -> dict[str, Stimulus]:
-    """Karşılaştırma seti: A ileri, B ters süre, C tek frekans, D rastgele frekans, E sessizlik."""
+    """Comparison set: A forward, B reversed durations, C single frequency, D random frequency, E silence."""
     rng = random.Random(seed)
     n = len(freqs)
     mins = list(minutes)[:n] if len(minutes) >= n else [minutes[i % len(minutes)] for i in range(n)]

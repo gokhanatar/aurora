@@ -1,4 +1,4 @@
-"""Python ↔ TypeScript eşdeğerlik karşılaştırması."""
+"""Python ↔ TypeScript parity comparison."""
 import json
 import sys
 
@@ -22,8 +22,8 @@ def norm(v):
 
 
 bad = [(k, norm(py[k]), norm(ts.get(k))) for k in py if norm(py[k]) != norm(ts.get(k))]
-print(f"{len(py)} değer karşılaştırıldı")
+print(f"{len(py)} values compared")
 for k, a, b in bad:
     print(f"  ✗ {k}: py={a}  ts={b}")
-print("✓ PYTHON ↔ TYPESCRIPT EŞDEĞER" if not bad else f"✗ {len(bad)} FARK BULUNDU")
+print("✓ PYTHON ↔ TYPESCRIPT MATCH" if not bad else f"✗ {len(bad)} DIFFERENCES FOUND")
 sys.exit(1 if bad else 0)

@@ -28,7 +28,7 @@ const useCanvas = (draw: (ctx: CanvasRenderingContext2D, w: number, h: number) =
   return ref;
 };
 
-/** Gerçek zamanlı dalga formu (AnalyserNode). Ses yoksa teorik sinüs çizer. */
+/** Real-time waveform (AnalyserNode). Draws a theoretical sine when there is no audio. */
 export const WaveformCanvas = ({ hz, height = 90 }: { hz: number; height?: number }) => {
   const buf = useRef(new Float32Array(new ArrayBuffer(2048 * 4)));
   const ref = useCanvas(
@@ -53,7 +53,7 @@ export const WaveformCanvas = ({ hz, height = 90 }: { hz: number; height?: numbe
   return <canvas ref={ref} className="viz" style={{ height }} />;
 };
 
-/** FFT spektrumu (log-x). Ses yoksa hedef Hz ve harmoniklerini işaretler. */
+/** FFT spectrum (log-x). When there is no audio, marks the target Hz and its harmonics. */
 export const SpectrumCanvas = ({ hz, height = 90, maxHz = 8000 }: { hz: number; height?: number; maxHz?: number }) => {
   const buf = useRef(new Uint8Array(new ArrayBuffer(2048)));
   const ref = useCanvas(
@@ -96,10 +96,10 @@ export const SpectrumCanvas = ({ hz, height = 90, maxHz = 8000 }: { hz: number; 
   return <canvas ref={ref} className="viz" style={{ height }} />;
 };
 
-/** Chladni deseni. `mask` verilmezse verilen levhayla (yoksa varsayılan) simüle edilir.
+/** Chladni pattern. Without `mask`, it is simulated on the given plate (or the default one).
  *
- *  Kare desen kare bir alana çizilir: kanvas oranı 1:1 olmadığında desen kırpılmaz,
- *  ortalanır ve çevresi levha gövdesi olarak boyanır.
+ *  The square pattern is drawn into a square area: when the canvas is not 1:1, the pattern
+ *  is centered rather than cropped, and the surrounding area is painted as the plate body.
  */
 export const ChladniCanvas = ({ hz, size = 128, height = 220, mask, plate }: {
   hz: number; size?: number; height?: number; mask?: Uint8Array; plate?: Plate;
@@ -110,9 +110,9 @@ export const ChladniCanvas = ({ hz, size = 128, height = 220, mask, plate }: {
       const img = ctx.createImageData(size, size);
       for (let i = 0; i < size * size; i++) {
         const sand = m[i] === 1;
-        img.data[i * 4] = sand ? 236 : 22;        // kum: sıcak açık ton
+        img.data[i * 4] = sand ? 236 : 22;        // sand: warm light tone
         img.data[i * 4 + 1] = sand ? 240 : 30;
-        img.data[i * 4 + 2] = sand ? 214 : 46;    // levha: koyu metalik
+        img.data[i * 4 + 2] = sand ? 214 : 46;    // plate: dark metallic
         img.data[i * 4 + 3] = 255;
       }
       const off = document.createElement("canvas");
@@ -120,12 +120,12 @@ export const ChladniCanvas = ({ hz, size = 128, height = 220, mask, plate }: {
       off.height = size;
       off.getContext("2d")!.putImageData(img, 0, 0);
 
-      // Arka plan: levha gövdesiyle aynı ton, böylece kare dışı boşluk kesik durmaz
+      // Background: same tone as the plate body, so the space outside the square does not look cut off
       ctx.fillStyle = "#16202e";
       ctx.fillRect(0, 0, w, h);
 
       const pad = 8;
-      const s = Math.min(w, h) - pad * 2;         // kare alan, kenar boşluklu
+      const s = Math.min(w, h) - pad * 2;         // square area, with margin
       const x0 = (w - s) / 2;
       const y0 = (h - s) / 2;
 
@@ -133,7 +133,7 @@ export const ChladniCanvas = ({ hz, size = 128, height = 220, mask, plate }: {
       ctx.imageSmoothingQuality = "high";
       ctx.drawImage(off, x0, y0, s, s);
 
-      // Levha kenarı — desenin nerede bittiğini görünür kılar
+      // Plate edge — makes it visible where the pattern ends
       ctx.strokeStyle = "#39465c";
       ctx.lineWidth = 1;
       ctx.strokeRect(x0 + 0.5, y0 + 0.5, s - 1, s - 1);
@@ -149,7 +149,7 @@ export const ChladniCanvas = ({ hz, size = 128, height = 220, mask, plate }: {
   return <canvas ref={ref} className="viz" style={{ height }} />;
 };
 
-/** Basit scatter/line chart — grafik verisi (x, y). */
+/** Simple scatter/line chart — chart data (x, y). */
 export const Scatter = ({ points, height = 160, xLabel, yLabel, line = false }: { points: Array<{ x: number; y: number; hl?: boolean }>; height?: number; xLabel: string; yLabel: string; line?: boolean }) => {
   const ref = useCanvas(
     (ctx, w, h) => {

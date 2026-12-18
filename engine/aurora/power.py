@@ -1,8 +1,8 @@
-"""Power Engine — deney BAŞLAMADAN önce gereken örneklem büyüklüğünü hesaplar.
+"""Power Engine — computes the required sample size BEFORE an experiment starts.
 
-Neden gerekli: n=5 ile d=1.8 gibi büyük bir gerçek etki bile Bonferroni sonrası anlamlı çıkmaz
-(güç ~%30). Yetersiz güçle yürütülen bir çalışma "etki yok" sonucunu kanıt sanma hatasına yol açar.
-Önkayıt bu yüzden hedef etki büyüklüğünü ve gücü içermelidir.
+Why this is needed: with n=5, even a large true effect such as d=1.8 is not significant after
+Bonferroni (power ~30%). An underpowered study leads to the mistake of treating a "no effect"
+result as evidence. The preregistration must therefore include the target effect size and power.
 """
 from __future__ import annotations
 
@@ -15,10 +15,10 @@ DEFAULT_POWER = 0.80
 
 def power_two_sample(n: int, effect_d: float, comparisons: int = 1, alpha: float = DEFAULT_ALPHA,
                      sims: int = 4000, seed: int = 0) -> float:
-    """Welch t + Bonferroni düzeltmesi altında gerçek `effect_d` etkisini yakalama olasılığı.
+    """Probability of detecting a true `effect_d` effect under Welch t + Bonferroni correction.
 
-    Simülasyon tabanlıdır: analitik formüller Welch df ve çoklu karşılaştırmayı birlikte
-    kapsamadığı için, gerçekte kullanılan analiz hattının aynısı çalıştırılır.
+    Simulation-based: since analytical formulas do not cover Welch df and multiple comparisons
+    together, the exact analysis pipeline used in practice is run.
     """
     if n < 2:
         return 0.0
@@ -31,7 +31,7 @@ def power_two_sample(n: int, effect_d: float, comparisons: int = 1, alpha: float
 
 def required_n(effect_d: float, comparisons: int = 1, target_power: float = DEFAULT_POWER,
                alpha: float = DEFAULT_ALPHA, max_n: int = 400, sims: int = 2000) -> int | None:
-    """Hedef güce ulaşmak için koşul başına gereken deneme sayısı."""
+    """Number of trials per condition required to reach the target power."""
     for n in range(4, max_n + 1):
         if power_two_sample(n, effect_d, comparisons, alpha, sims) >= target_power:
             return n
@@ -40,7 +40,7 @@ def required_n(effect_d: float, comparisons: int = 1, target_power: float = DEFA
 
 def detectable_effect(n: int, comparisons: int = 1, target_power: float = DEFAULT_POWER,
                       alpha: float = DEFAULT_ALPHA, sims: int = 2000) -> float | None:
-    """Verilen n ile hedef güçte saptanabilecek en küçük etki büyüklüğü (MDE)."""
+    """Smallest effect size detectable at the target power with the given n (minimum detectable effect, MDE)."""
     for d in np.arange(0.1, 4.01, 0.1):
         if power_two_sample(n, float(d), comparisons, alpha, sims) >= target_power:
             return round(float(d), 2)
@@ -49,7 +49,7 @@ def detectable_effect(n: int, comparisons: int = 1, target_power: float = DEFAUL
 
 def plan(conditions: int, effect_d: float = 0.8, target_power: float = DEFAULT_POWER,
          minutes_per_trial: float = 10.0, alpha: float = DEFAULT_ALPHA) -> dict:
-    """Bir çalışma için tam örneklem planı: n, toplam deneme, süre, MDE tablosu."""
+    """Full sample plan for a study: n, total trials, duration, MDE table."""
     if conditions < 2:
         raise ValueError("at least 2 conditions (including a control) are required")
     k = conditions - 1
@@ -72,7 +72,7 @@ def plan(conditions: int, effect_d: float = 0.8, target_power: float = DEFAULT_P
 
 def power_table(ns: list[int], ds: list[float], comparisons: int = 3,
                 alpha: float = DEFAULT_ALPHA) -> list[dict]:
-    """n × d güç tablosu (önkayıt belgesine eklenir)."""
+    """n × d power table (attached to the preregistration document)."""
     return [{"n_per_condition": n,
              **{f"d={d}": round(power_two_sample(n, d, comparisons, alpha), 3) for d in ds}}
             for n in ns]

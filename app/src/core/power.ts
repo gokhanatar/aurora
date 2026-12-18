@@ -1,11 +1,11 @@
-/** Power — deney başlamadan önce güç/örneklem hesabı (engine/aurora/power.py eşleniği).
+/** Power — power/sample-size calculation before an experiment starts (counterpart of engine/aurora/power.py).
  *
- * Neden: n=5 ile d=1.8 gibi büyük bir gerçek etki bile Bonferroni sonrası anlamlı çıkmaz.
- * Yetersiz güçle yürütülen bir çalışma "etki yok" sonucunu desteklemez.
+ * Why: with n=5, even a large true effect such as d=1.8 is not significant after Bonferroni.
+ * An underpowered study does not support a "no effect" conclusion.
  */
 import { tCdf } from "./stats";
 
-/** Box–Muller ile deterministik normal örnek (tohumlu). */
+/** Deterministic normal sample via Box–Muller (seeded). */
 const mulberry = (seed: number) => () => {
   let t = (seed += 0x6d2b79f5);
   t = Math.imul(t ^ (t >>> 15), t | 1);
@@ -23,7 +23,7 @@ const varOf = (x: number[]) => {
   return x.reduce((a, b) => a + (b - m) ** 2, 0) / (x.length - 1);
 };
 
-/** Welch t + Bonferroni altında gerçek etkiyi yakalama olasılığı (simülasyon). */
+/** Probability of detecting a true effect under Welch t + Bonferroni (simulation). */
 export const powerTwoSample = (n: number, effectD: number, comparisons = 1, alpha = 0.05, sims = 600, seed = 0): number => {
   if (n < 2) return 0;
   const rng = mulberry(seed);
@@ -40,7 +40,7 @@ export const powerTwoSample = (n: number, effectD: number, comparisons = 1, alph
   return hits / sims;
 };
 
-/** Hedef güç için koşul başına gereken deneme sayısı. */
+/** Number of trials per condition required for the target power. */
 export const requiredN = (effectD: number, comparisons = 1, targetPower = 0.8, alpha = 0.05): number | null => {
   for (let n = 4; n <= 200; n += n < 40 ? 1 : 5) {
     if (powerTwoSample(n, effectD, comparisons, alpha, 400, n) >= targetPower) return n;
@@ -48,7 +48,7 @@ export const requiredN = (effectD: number, comparisons = 1, targetPower = 0.8, a
   return null;
 };
 
-/** Verilen n ile saptanabilecek en küçük etki (MDE). */
+/** Smallest effect detectable with the given n (minimum detectable effect, MDE). */
 export const detectableEffect = (n: number, comparisons = 1, targetPower = 0.8, alpha = 0.05): number | null => {
   for (let d = 0.2; d <= 4.0; d += 0.1) {
     if (powerTwoSample(n, d, comparisons, alpha, 400, Math.round(d * 10)) >= targetPower) return Math.round(d * 10) / 10;
@@ -67,7 +67,7 @@ export interface PowerPlan {
   adequate: boolean;
 }
 
-/** Kullanıcının seçtiği tasarımın gücünü değerlendirir. */
+/** Evaluates the power of the design the user chose. */
 export const evaluateDesign = (conditions: number, repetitions: number, minutesPerTrial: number, targetD = 0.8): PowerPlan => {
   const comparisons = Math.max(1, conditions - 1);
   const powerAtTarget = powerTwoSample(repetitions, targetD, comparisons, 0.05, 400, 11);

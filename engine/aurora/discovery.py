@@ -1,7 +1,7 @@
-"""Discovery AI — evrimsel frekans arama + anomali tespiti (numpy only, deterministik seed).
+"""Discovery AI — evolutionary frequency search + anomaly detection (numpy only, deterministic seed).
 
-AI hakem değildir: yalnızca önceden tanımlı endpoint üzerinden ölçülen veriden veya
-tanımlayıcı özelliklerden yeni ADAY üretir. Adaylar insan deneyi olmadan 'candidate' kalır.
+The AI is not a judge: it only produces new CANDIDATES, from data measured on a pre-specified
+endpoint or from descriptive features. Without a human experiment, candidates stay 'candidate'.
 """
 from __future__ import annotations
 
@@ -34,7 +34,7 @@ def mutate(freq: float, rng: random.Random, max_cents: float = MUTATION_CENTS) -
 
 
 def combine(a: float, b: float, rng: random.Random) -> float:
-    """Geometrik ortalama, oran türevi veya toplam — rastgele bir kombinasyon operatörü."""
+    """Geometric mean, ratio derivative or sum — a random combination operator."""
     op = rng.choice(("geo", "ratio", "sum"))
     if op == "geo":
         f = (a * b) ** 0.5
@@ -51,8 +51,8 @@ def combine(a: float, b: float, rng: random.Random) -> float:
 
 def evolve(population: list[float], fitness: dict[float, float] | None = None, generations: int = 5,
            keep: int = 6, children: int = 12, seed: int = 0) -> list[dict]:
-    """fitness: {hz: ölçülen etki} (deneyden). Yoksa yalnızca matematiksel skor kullanılır — bu durumda
-    çıktı 'exploratory' etikettir."""
+    """fitness: {hz: measured effect} (from an experiment). Without it, only the mathematical score is
+    used — in that case the output is labeled 'exploratory'."""
     rng = random.Random(seed)
     pop = sorted({round(float(f), 3) for f in population})
     history = []
@@ -76,7 +76,7 @@ def evolve(population: list[float], fitness: dict[float, float] | None = None, g
 
 
 def anomalies(freqs: list[float], z_threshold: float = 2.0) -> list[dict]:
-    """Özellik uzayında çoğunluktan olağandışı ayrılan adaylar (z-score, Öklid)."""
+    """Candidates that stand out unusually from the majority in feature space (z-score, Euclidean)."""
     if len(freqs) < 4:
         return []
     X = np.stack([feature_vector(f) for f in freqs])
@@ -89,7 +89,7 @@ def anomalies(freqs: list[float], z_threshold: float = 2.0) -> list[dict]:
 
 
 def scan(lo: float, hi: float, step_cents: float = 50.0, top: int = 20) -> list[dict]:
-    """Aralığı cent adımlarıyla tarar, matematiksel skoru en yüksek adayları verir (exploratory)."""
+    """Sweeps the range in cent steps and returns the candidates with the highest mathematical score (exploratory)."""
     out, f = [], lo
     while f <= hi:
         out.append({"hz": round(f, 3), "mathematical_score": mathematical_score(round(f, 3))})
@@ -98,7 +98,7 @@ def scan(lo: float, hi: float, step_cents: float = 50.0, top: int = 20) -> list[
 
 
 def sequence_transitions(protocols: list[list[float]], responses: list[float]) -> dict[str, float]:
-    """'Frequency grammar' araştırması: geçiş (f_i → f_j) başına ortalama yanıt."""
+    """'Frequency grammar' research: mean response per transition (f_i → f_j)."""
     acc: dict[str, list[float]] = {}
     for seq, r in zip(protocols, responses):
         for a, b in zip(seq, seq[1:]):

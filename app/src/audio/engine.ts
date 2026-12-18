@@ -1,11 +1,11 @@
-/** Web Audio motoru — çok katmanlı (aynı anda N frekans), sekans oynatma, analyser.
+/** Web Audio engine — multi-layer (N frequencies at once), sequence playback, analyser.
  *
- * Katman mantığı: her katmanın kendi osilatör + kazanç düğümü vardır; hepsi ortak bir master
- * kazanca karışır. Böylece 432 + 528 + 639 Hz aynı anda çalınabilir ve her katman ayrı
- * sessize alınabilir.
+ * Layer model: each layer has its own oscillator + gain node; all of them mix into a shared
+ * master gain. This lets 432 + 528 + 639 Hz play simultaneously, with each layer muted
+ * independently.
  *
- * Güvenlik: master kazanç MAX_GAIN'i (0.2) aşamaz. Katman sayısı arttıkça her katman
- * 1/√N ile ölçeklenir — aksi hâlde toplam sinyal klipslenir (bozulur ve gürültü üretir).
+ * Safety: the master gain never exceeds MAX_GAIN (0.2). As the layer count grows, each layer
+ * is scaled by 1/√N — otherwise the summed signal clips (distorts and produces noise).
  */
 import type { Stimulus, WaveformKind } from "../data/types";
 import { clampHz, isRenderable } from "../core/math";
@@ -17,7 +17,7 @@ export interface Layer {
   id: string;
   hz: number;
   waveform: WaveformKind;
-  /** 0–1 göreli ağırlık */
+  /** 0–1 relative weight */
   level: number;
   muted: boolean;
 }
@@ -45,7 +45,7 @@ class AudioEngine {
       const Ctor = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
       this.ctx = new Ctor();
       this.analyser = this.ctx.createAnalyser();
-      this.analyser.fftSize = 8192;                 // düşük frekansları da ayırmak için geniş pencere
+      this.analyser.fftSize = 8192;                 // wide window so low frequencies are resolved too
       this.analyser.smoothingTimeConstant = 0.6;
       this.master = this.ctx.createGain();
       this.master.gain.value = 0;
@@ -68,7 +68,7 @@ class AudioEngine {
     return this.ctx?.sampleRate ?? 48000;
   }
 
-  /** Osilatör düğümlerini `layers` durumuyla eşitler. */
+  /** Syncs the oscillator nodes with the `layers` state. */
   private sync(): void {
     const ctx = this.ensure();
     const now = ctx.currentTime;
@@ -77,7 +77,7 @@ class AudioEngine {
       if (!this.layers.some((l) => l.id === id)) {
         n.gain.gain.setTargetAtTime(0, now, FADE);
         const { osc } = n;
-        window.setTimeout(() => { try { osc.stop(); } catch { /* zaten durdu */ } }, 250);
+        window.setTimeout(() => { try { osc.stop(); } catch { /* already stopped */ } }, 250);
         this.nodes.delete(id);
       }
     }
@@ -140,7 +140,7 @@ class AudioEngine {
     this.emit();
   }
 
-  /** Tek frekanslı hızlı oynatma — ilk katmanı bu frekansa alır, diğerlerini korur. */
+  /** Quick single-frequency playback — sets the first layer to this frequency, keeps the others. */
   play(hz: number, waveform: WaveformKind = "sine", amplitude = 0.15): void {
     this.amplitude = Math.min(MAX_GAIN, Math.max(0, amplitude));
     this.playing = true;
@@ -150,7 +150,7 @@ class AudioEngine {
     this.emit();
   }
 
-  /** Mevcut katmanları çalar (çok katmanlı mod). */
+  /** Plays the current layers (multi-layer mode). */
   start(): void {
     this.playing = true;
     this.sync();
@@ -161,11 +161,11 @@ class AudioEngine {
     if (this.layers.length) this.updateLayer(this.layers[0].id, { hz });
   }
 
-  /** Durdur. `immediate` ile kısa rampa sonrası kazanç KESİN sıfırlanır.
+  /** Stop. With `immediate`, the gain is forced to EXACTLY zero after a short ramp.
    *
-   *  Neden gerekli: `setTargetAtTime` üstel bir yaklaşımdır — matematiksel olarak hiçbir
-   *  zaman tam sıfıra inmez, bu yüzden "durdurdum ama hâlâ çok hafif ses var" durumu oluşur.
-   *  Burada rampa bittikten sonra `cancelScheduledValues` + `setValueAtTime(0)` ile kesiyoruz.
+   *  Why this is needed: `setTargetAtTime` is an exponential approach — mathematically it
+   *  never reaches zero, which produces the "I stopped it but a very faint sound remains" bug.
+   *  Here we cut it with `cancelScheduledValues` + `setValueAtTime(0)` once the ramp is done.
    */
   stop(immediate = true): void {
     if (this.seqTimer !== null) {
@@ -179,7 +179,7 @@ class AudioEngine {
       const ctx = this.ctx, master = this.master;
       const nodes = [...this.nodes.values()];
       window.setTimeout(() => {
-        if (this.playing) return;                      // bu arada tekrar başlatıldıysa dokunma
+        if (this.playing) return;                      // restarted in the meantime: leave it alone
         const now = ctx.currentTime;
         master.gain.cancelScheduledValues(now);
         master.gain.setValueAtTime(0, now);
@@ -192,7 +192,7 @@ class AudioEngine {
     this.emit();
   }
 
-  /** Her şeyi anında sustur ve osilatörleri kapat (panik butonu). */
+  /** Silence everything immediately and shut down the oscillators (panic button). */
   panic(): void {
     if (this.seqTimer !== null) {
       window.clearTimeout(this.seqTimer);
@@ -210,15 +210,15 @@ class AudioEngine {
         n.gain.gain.cancelScheduledValues(this.ctx!.currentTime);
         n.gain.gain.setValueAtTime(0, this.ctx!.currentTime);
         n.osc.stop();
-      } catch { /* zaten durdu */ }
+      } catch { /* already stopped */ }
     }
     this.nodes.clear();
     this.emit();
   }
 
-  /** Sekans oynatma — kör deneyde Hz UI'ya gösterilmez. */
+  /** Sequence playback — in a blinded experiment the Hz is not shown in the UI. */
   playStimulus(stim: Stimulus, onStep?: (index: number, hz: number) => void, onDone?: () => void, speed = 1): void {
-    this.stop(false);   // hard-stop yok: hemen ardından yeniden başlatılacak
+    this.stop(false);   // no hard stop: playback restarts immediately afterwards
     const plan: Array<{ hz: number; ms: number; idx: number }> = [];
     for (let r = 0; r < stim.repetitions; r++)
       stim.steps.forEach((s, i) => {

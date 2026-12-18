@@ -1,4 +1,4 @@
-"""Statistics Engine — etki büyüklüğü, CI, eşleştirilmiş test, çoklu karşılaştırma düzeltmesi."""
+"""Statistics Engine — effect size, CI, paired test, multiple-comparison correction."""
 from __future__ import annotations
 
 from math import sqrt
@@ -51,7 +51,7 @@ def holm(pvals: dict[str, float]) -> dict[str, float]:
 
 def analyze_study(trials: list[Trial], outcome: str, control_id: str,
                   correction: str = "bonferroni") -> dict:
-    """Her koşul için: n, mean Δ, SD, %95 CI, kontrol ile Welch t, Cohen's d, düzeltilmiş p."""
+    """Per condition: n, mean Δ, SD, 95% CI, Welch t against the control, Cohen's d, corrected p."""
     groups = changes_by_condition(trials, outcome)
     if control_id not in groups:
         raise ValueError(f"control condition {control_id!r} has no completed trials")
@@ -83,7 +83,7 @@ def analyze_study(trials: list[Trial], outcome: str, control_id: str,
 
 
 def order_effect(trials: list[Trial], outcome: str) -> dict:
-    """Sıra indeksi ile Δ arasında Spearman korelasyonu (sıra etkisi kontrolü)."""
+    """Spearman correlation between order index and Δ (order-effect check)."""
     xs, ys = [], []
     for t in trials:
         if t.pre is not None and t.post is not None:
@@ -96,7 +96,7 @@ def order_effect(trials: list[Trial], outcome: str) -> dict:
 
 
 def evidence_grade(row: dict, replicated: bool) -> str:
-    """Kanıt derecesi: sadece istatistik + replikasyon. 'healing' kategorisi yok."""
+    """Evidence grade: statistics + replication only. There is no 'healing' category."""
     if row.get("n", 0) < 5:
         return "insufficient"
     p_adj, d = row.get("p_adjusted"), row.get("cohen_d_vs_control")

@@ -1,4 +1,4 @@
-/** Corpus — engine/data/corpus.json'un uygulama içi kopyası (build sırasında aynı JSON import edilir). */
+/** Corpus — the in-app copy of engine/data/corpus.json (the same JSON is imported at build time). */
 import raw from "../../../engine/data/corpus.json";
 import type { CorpusNumber, CorpusRatio, CorpusSource, Candidate, EvidenceLevel } from "./types";
 import { deriveFrequency } from "../core/math";
@@ -11,8 +11,8 @@ interface RawCorpus {
   counterexamples?: Array<{ id: string; civilization: string; claim: string; why_it_matters: string; source_ids: string[]; citation: string; evidence_level: string }>;
 }
 
-/** Projenin kendi varsayımlarına karşı çıkan belgelenmiş bulgular.
- *  Bunları saklamak değil göstermek, aracın işe yaramasının şartı. */
+/** Documented findings that contradict the project's own assumptions.
+ *  Showing them rather than hiding them is a precondition for the tool being useful. */
 export interface Counterexample {
   id: string;
   civilization: string;
@@ -39,10 +39,10 @@ export const counterexamplesFor = (civ: string): Counterexample[] =>
 export const sourceById = (id: string) => SOURCES.find((s) => s.sourceId === id);
 export const civilizationOf = (sourceId: string) => sourceById(sourceId)?.civilization ?? "modern";
 
-/** Corpus'ta temsil edilen tüm uygarlıklar (alfabetik). */
+/** All civilizations represented in the corpus (alphabetical). */
 export const CIVILIZATIONS: string[] = [...new Set(SOURCES.map((s) => s.civilization))].sort();
 
-/** Bir uygarlığın kaynakları, sayıları ve oranları — Kütüphane tarayıcısı için. */
+/** A civilization's sources, numbers and ratios — for the Library browser. */
 export interface CivilizationSummary {
   civilization: string;
   sources: CorpusSource[];
@@ -66,7 +66,7 @@ export const summarizeCivilization = (civ: string): CivilizationSummary => {
   };
 };
 
-/** Corpus'un tamamı hakkında sayım — README ve Kütüphane başlığı için. */
+/** Counts over the whole corpus — for the README and the Library header. */
 export const corpusStats = () => ({
   civilizations: CIVILIZATIONS.length,
   sources: SOURCES.length,
@@ -74,14 +74,14 @@ export const corpusStats = () => ({
   ratios: RATIOS.length,
 });
 
-/** Uygarlıklar arası ortak sayılar (tanımlayıcı; 'gizli kod' kanıtı değil). */
+/** Numbers shared across civilizations (descriptive; not evidence of a 'hidden code'). */
 export const sharedNumbers = (): Array<{ value: number; civilizations: string[] }> => {
   const map = new Map<number, Set<string>>();
   for (const n of NUMBERS) (map.get(n.value) ?? map.set(n.value, new Set()).get(n.value)!).add(civilizationOf(n.sourceId));
   return [...map.entries()].filter(([, c]) => c.size >= 2).map(([value, c]) => ({ value, civilizations: [...c].sort() })).sort((a, b) => a.value - b.value);
 };
 
-/** Corpus → türev aday frekanslar (hepsi derived/candidate). */
+/** Corpus → derived candidate frequencies (all derived/candidate). */
 export const seedCandidates = (baseHz = 432, lo = 100, hi = 1000): Candidate[] => {
   const now = Date.now();
   const out: Candidate[] = [];

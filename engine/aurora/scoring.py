@@ -1,7 +1,7 @@
-"""Exploratory score — şeffaf, önceden kaydedilebilir ağırlıklar.
+"""Exploratory score — transparent weights that can be preregistered.
 
-UYARI: Bu puan terapötik/metafizik etki kanıtı DEĞİLDİR. Sadece araştırma adaylarını sıralar.
-Experimental + Replication olmadan hiçbir aday 'validated' olamaz.
+WARNING: this score is NOT evidence of a therapeutic/metaphysical effect. It only ranks research candidates.
+No candidate can become 'validated' without Experimental + Replication.
 """
 from __future__ import annotations
 
@@ -17,9 +17,9 @@ def mathematical_score(freq: float) -> float:
     a = analyze_frequency(freq)
     score = 0.0
     if a.integer:
-        score += 5.0                                   # yeniden üretilebilirlik (küçük katkı)
+        score += 5.0                                   # reproducibility (small contribution)
     if a.factorization:
-        score += max(0.0, 10.0 - 2.0 * len(set(a.factorization)))   # düşük karmaşıklık
+        score += max(0.0, 10.0 - 2.0 * len(set(a.factorization)))   # low complexity
     best = a.notable_ratios[0]
     if best.error_cents <= CENTS_TIGHT:
         score += 25.0
@@ -34,7 +34,7 @@ def historical_score(source_count: int, direct_numeric: bool, evidence_level: st
 
 
 def historical_from_corpus(freq: float, corpus: Corpus) -> tuple[float, list[dict]]:
-    """Frekans tam sayıysa corpus'ta aynı sayıyı arar; en iyi kanıt seviyesiyle puanlar."""
+    """If the frequency is an integer, looks up the same number in the corpus; scores it at the best evidence level."""
     hits = corpus.numbers_equal(freq)
     if not hits:
         return 0.0, []

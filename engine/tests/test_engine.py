@@ -100,15 +100,15 @@ def test_matching():
 
 def test_power():
     from aurora import power
-    # Güç n ile artar ve etki büyüklüğü ile artar (monotonluk)
+    # Power increases with n and with effect size (monotonicity)
     assert power.power_two_sample(5, 1.0, 3, sims=800) < power.power_two_sample(30, 1.0, 3, sims=800)
     assert power.power_two_sample(15, 0.5, 3, sims=800) < power.power_two_sample(15, 2.0, 3, sims=800)
-    # Sıfır etkide güç ≈ alfa (yanlış pozitif oranı kontrollü)
+    # At zero effect, power ≈ alpha (false-positive rate under control)
     assert power.power_two_sample(20, 0.0, 3, sims=1500) < 0.05
-    # Plan tutarlı: küçük etki daha büyük n ister
+    # Plan is consistent: a smaller effect requires a larger n
     small = power.plan(4, effect_d=0.5)
     large = power.plan(4, effect_d=1.5)
     assert small["n_per_condition"] > large["n_per_condition"]
     assert small["comparisons"] == 3 and small["total_trials"] == small["n_per_condition"] * 4
-    # n=5 gibi küçük örneklemde saptanabilir etki büyüktür
+    # With a small sample such as n=5, the detectable effect is large
     assert power.detectable_effect(5, 3, sims=800) is None or power.detectable_effect(5, 3, sims=800) >= 1.5

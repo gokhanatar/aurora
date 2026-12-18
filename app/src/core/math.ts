@@ -1,4 +1,4 @@
-/** Matematiksel özellikler — engine/aurora/math_analysis.py ile birebir. Tanımlayıcı; iddia taşımaz. */
+/** Mathematical properties — a one-to-one port of engine/aurora/math_analysis.py. Descriptive; makes no claims. */
 
 export const REFERENCE_RATIOS: Record<string, [number, number]> = {
   unison: [1, 1],
@@ -12,14 +12,14 @@ export const REFERENCE_RATIOS: Record<string, [number, number]> = {
   minor_seventh_harmonic: [7, 4],
 };
 
-/** İnsan işitme aralığı — ses üretiminin "duyulabilir" bandı. */
+/** Human hearing range — the "audible" band of sound generation. */
 export const AUDIBLE_LO = 20;
 export const AUDIBLE_HI = 20000;
 
-/** Uygulamanın çalışabildiği tam aralık: infrasound → ultrasound.
- *  Alt sınır 0.1 Hz (10 saniyede bir salınım), üst sınır 96 kHz (48 kHz örnekleme × 2 Nyquist).
- *  Duyulamayan bantlar da üretilir ve analiz edilir; ancak hoparlör/kulaklık çoğunu
- *  fiziksel olarak basamaz — bu yüzden her banda dürüst bir uyarı iliştirilir. */
+/** The full range the app can work in: infrasound → ultrasound.
+ *  Lower bound 0.1 Hz (one cycle every 10 seconds), upper bound 96 kHz (48 kHz sampling × 2 Nyquist).
+ *  Inaudible bands are also generated and analyzed; however, speakers/headphones physically
+ *  cannot reproduce most of them — which is why every band carries an honest warning. */
 export const SPECTRUM_LO = 0.1;
 export const SPECTRUM_HI = 96000;
 
@@ -29,9 +29,9 @@ export interface Band {
   id: BandId;
   lo: number;
   hi: number;
-  /** Kulakla duyulabilir mi? */
+  /** Audible to the ear? */
   audible: boolean;
-  /** Tipik tüketici donanımı bu bandı basabilir mi? */
+  /** Can typical consumer hardware reproduce this band? */
   reproducible: boolean;
 }
 
@@ -138,7 +138,7 @@ export const analyzeFrequency = (hz: number): FrequencyAnalysis => {
   };
 };
 
-/** base × n/d → duyulabilir aralığa oktav kaydırma */
+/** base × n/d → octave-shift into the audible range */
 export const deriveFrequency = (base: number, n: number, d: number, lo = AUDIBLE_LO, hi = AUDIBLE_HI): number => {
   if (base <= 0 || n <= 0 || d <= 0) throw new Error("all inputs must be positive");
   let f = (base * n) / d;
@@ -150,8 +150,8 @@ export const deriveFrequency = (base: number, n: number, d: number, lo = AUDIBLE
 export const frequencyFamily = (base: number): Record<string, number> =>
   Object.fromEntries(Object.entries(REFERENCE_RATIOS).map(([k, [n, d]]) => [k, deriveFrequency(base, n, d)]));
 
-/** Osilatöre gönderilecek değeri güvenli tam aralığa sıkıştırır (duyulabilir bandla sınırlı DEĞİL). */
+/** Clamps the value sent to the oscillator to the safe full range (NOT limited to the audible band). */
 export const clampHz = (hz: number): number => Math.min(SPECTRUM_HI, Math.max(SPECTRUM_LO, hz));
 
-/** Web Audio örnekleme hızına göre gerçekten üretilebilir mi? (Nyquist sınırı) */
+/** Can it actually be generated at the Web Audio sample rate? (Nyquist limit) */
 export const isRenderable = (hz: number, sampleRate = 48000): boolean => hz > 0 && hz < sampleRate / 2;

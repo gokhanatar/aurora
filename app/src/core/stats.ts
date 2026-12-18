@@ -1,4 +1,4 @@
-/** Statistics Engine — Δ, %95 CI, Welch t, Cohen d, Bonferroni. p tek başına başarı ölçütü değildir. */
+/** Statistics Engine — Δ, 95% CI, Welch t, Cohen d, Bonferroni. p alone is not a success criterion. */
 import type { OutcomeKey, Trial } from "../data/types";
 
 export interface ConditionStats {
@@ -19,7 +19,7 @@ const variance = (x: number[]) => {
   return x.reduce((a, b) => a + (b - m) ** 2, 0) / (x.length - 1);
 };
 
-/** Öğrenci t dağılımı kritik değeri (iki yönlü α=0.05) — küçük df için tablo, büyük için normal yaklaşım */
+/** Student t-distribution critical value (two-sided α=0.05) — table for small df, normal approximation for large df */
 const T975: Record<number, number> = { 1: 12.706, 2: 4.303, 3: 3.182, 4: 2.776, 5: 2.571, 6: 2.447, 7: 2.365, 8: 2.306, 9: 2.262, 10: 2.228, 12: 2.179, 15: 2.131, 20: 2.086, 25: 2.06, 30: 2.042, 40: 2.021, 60: 2.0, 120: 1.98 };
 export const tCrit = (df: number): number => {
   if (df <= 0) return NaN;
@@ -28,7 +28,7 @@ export const tCrit = (df: number): number => {
   return 1.96;
 };
 
-/** Düzenli gama fonksiyonu tabanlı t-dağılımı CDF (Abramowitz–Stegun yakl. yerine sayısal integral) */
+/** t-distribution CDF based on the regularized gamma function (numerical integration instead of the Abramowitz–Stegun approximation) */
 export const tCdf = (t: number, df: number): number => {
   // Student t CDF via incomplete beta: I_x(df/2, 1/2), x = df/(df+t²)
   const x = df / (df + t * t);
@@ -74,7 +74,7 @@ const betacf = (x: number, a: number, b: number): number => {
   return h;
 };
 
-/** Welch t-testi, iki yönlü p */
+/** Welch t-test, two-sided p */
 export const welch = (a: number[], b: number[]): { t: number; df: number; p: number } => {
   const va = variance(a) / a.length, vb = variance(b) / b.length;
   const t = (mean(a) - mean(b)) / Math.sqrt(va + vb);
@@ -125,7 +125,7 @@ export const evidenceGrade = (r: ConditionStats, replicated = false): "insuffici
   return "null";
 };
 
-/** Spearman ρ — sıra etkisi ve günlük korelasyonu için */
+/** Spearman ρ — for order effects and journal correlation */
 export const spearman = (x: number[], y: number[]): number | null => {
   if (x.length < 3 || x.length !== y.length) return null;
   const rank = (v: number[]) => {

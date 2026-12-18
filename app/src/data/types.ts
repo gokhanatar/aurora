@@ -38,7 +38,7 @@ export interface Study {
   correction: "bonferroni";
   frozenAt: number | null;
   unblindedAt: number | null;
-  /** Dondurma anındaki güç analizi — sonuçlar yorumlanırken zorunlu bağlam. */
+  /** Power analysis at freeze time — required context when interpreting the results. */
   design: { detectableD: number | null; powerAtTarget: number; totalTrials: number } | null;
   set: "discovery" | "validation";
   createdAt: number;
@@ -76,8 +76,8 @@ export interface PatternRecord {
   hz: number;
   kind: MeasurementKind;
   fingerprint: PatternFingerprint;
-  /** Deseni belirleyen fiziksel parametreler — bunlar olmadan bir Chladni kaydı yorumlanamaz. */
+  /** Physical parameters that determine the pattern — a Chladni record cannot be interpreted without them. */
   plate: { material: string; sizeCm: number; thicknessMm: number; boundary: string; excitation: string };
-  thumbnail: string | null; // data URL (küçük)
+  thumbnail: string | null; // data URL (small)
   createdAt: number;
 }

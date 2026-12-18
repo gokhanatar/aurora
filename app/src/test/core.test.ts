@@ -144,11 +144,11 @@ describe("plate physics (Chladni)", () => {
   const steel: Plate = { material: "steel", sizeCm: 20, thicknessMm: 1, boundary: "free" };
 
   it("modal frequency follows the Kirchhoff-Love scaling laws", () => {
-    // f ∝ h  (kalınlık iki katına çıkınca frekans iki katına çıkar)
+    // f ∝ h  (doubling the thickness doubles the frequency)
     const thin = modalFrequency(2, 3, steel);
     const thick = modalFrequency(2, 3, { ...steel, thicknessMm: 2 });
     expect(thick / thin).toBeCloseTo(2, 1);
-    // f ∝ 1/L²  (kenar iki katına çıkınca frekans dörtte bire iner)
+    // f ∝ 1/L²  (doubling the edge length cuts the frequency to a quarter)
     const big = modalFrequency(2, 3, { ...steel, sizeCm: 40 });
     expect(thin / big).toBeCloseTo(4, 0);
   });
@@ -156,7 +156,7 @@ describe("plate physics (Chladni)", () => {
   it("the same frequency gives a different mode on a different plate", () => {
     const onSteel = modeNumbers(528, steel);
     const onBigger = modeNumbers(528, { ...steel, sizeCm: 30 });
-    expect(onSteel).not.toEqual(onBigger);       // desen frekansa değil levhaya bağlı
+    expect(onSteel).not.toEqual(onBigger);       // the pattern depends on the plate, not the frequency
   });
 
   it("material changes the resonance frequency", () => {
@@ -174,15 +174,15 @@ describe("plate physics (Chladni)", () => {
   it("boundary condition shifts the spectrum", () => {
     const free = modalFrequency(2, 3, steel);
     const clamped = modalFrequency(2, 3, { ...steel, boundary: "clamped" });
-    expect(clamped).toBeGreaterThan(free);        // ankastre kenar levhayı sertleştirir
+    expect(clamped).toBeGreaterThan(free);        // a clamped edge stiffens the plate
   });
 
   it("simulation stays deterministic and produces nodal lines", () => {
     const m1 = simulatePlate(528, steel, 64);
     expect(m1).toEqual(simulatePlate(528, steel, 64));
     const density = m1.reduce((a: number, b) => a + b, 0) / m1.length;
-    expect(density).toBeGreaterThan(0);           // kum var
-    expect(density).toBeLessThan(0.5);            // ama her yeri kaplamıyor
+    expect(density).toBeGreaterThan(0);           // there is sand
+    expect(density).toBeLessThan(0.5);            // but it does not cover everything
     expect(similarity(fingerprint(m1, 64), fingerprint(m1, 64))).toBe(1);
   });
 
@@ -219,7 +219,7 @@ describe("frequency spectrum bands", () => {
 
   it("respects the Nyquist limit", () => {
     expect(isRenderable(20000, 48000)).toBe(true);
-    expect(isRenderable(30000, 48000)).toBe(false);   // 48 kHz cihazda üst sınır 24 kHz
+    expect(isRenderable(30000, 48000)).toBe(false);   // on a 48 kHz device the upper limit is 24 kHz
     expect(isRenderable(30000, 96000)).toBe(true);
   });
 });
@@ -235,17 +235,17 @@ describe("random frequency", () => {
 
   it("is genuinely random — no repeats, not snapped to round numbers", () => {
     const draws = Array.from({ length: 100 }, () => randomFrequency(100, 1000));
-    expect(new Set(draws).size).toBeGreaterThan(95);          // neredeyse hepsi farklı
+    expect(new Set(draws).size).toBeGreaterThan(95);          // almost all distinct
     const integers = draws.filter((f) => Number.isInteger(f)).length;
-    expect(integers).toBeLessThan(5);                          // ondalıklı, "özel sayı" değil
+    expect(integers).toBeLessThan(5);                          // fractional, not a "special number"
   });
 
   it("log scale spreads draws across octaves, linear does not", () => {
     const below = (xs: number[]) => xs.filter((f) => f < 2000).length / xs.length;
     const log = Array.from({ length: 400 }, () => randomFrequency(20, 20000, "log"));
     const lin = Array.from({ length: 400 }, () => randomFrequency(20, 20000, "linear"));
-    expect(below(log)).toBeGreaterThan(0.4);                   // log: alt oktavlar da temsil edilir
-    expect(below(lin)).toBeLessThan(0.2);                      // linear: tiz bölgeye yığılır
+    expect(below(log)).toBeGreaterThan(0.4);                   // log: the lower octaves are represented too
+    expect(below(lin)).toBeLessThan(0.2);                      // linear: piles up in the treble region
   });
 
   it("returns the requested count, sorted, and clamps absurd counts", () => {
@@ -257,7 +257,7 @@ describe("random frequency", () => {
   });
 
   it("handles a reversed or degenerate range without crashing", () => {
-    const f = randomFrequency(1000, 100);                      // ters verilmiş
+    const f = randomFrequency(1000, 100);                      // given in reverse order
     expect(f).toBeGreaterThanOrEqual(100);
     expect(f).toBeLessThanOrEqual(1000);
     expect(randomFrequency(440, 440)).toBe(440);
@@ -293,7 +293,7 @@ describe("data transfer", () => {
     const lines = csv.trim().split("\n");
     expect(lines[0]).toContain("date");
     expect(lines[0]).toContain("mood");
-    expect(lines).toHaveLength(3);                              // başlık + 2 kayıt
+    expect(lines).toHaveLength(3);                              // header + 2 records
     expect(lines[1]).toContain("2026-01-01");
   });
 

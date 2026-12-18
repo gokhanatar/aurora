@@ -1,96 +1,96 @@
-# AURORA — ANA PLAN (MASTER PLAN)
+# AURORA — MASTER PLAN
 
 > Ancient Numerical Harmonics & Human Response
-> **"İnanca göre değil, veriye göre frekans keşfet."**
+> **"İnanca göre değil, veriye göre frekans keşfet."** ("Discover frequencies by data, not belief.")
 >
-> Bu belge projenin tek referansıdır: amaç, mimari, matematik, frekans üretimi, eşleştirme teknikleri,
-> deney tasarımı, istatistik, Chladni, keşif motoru, uygulama kullanımı, script sistemi, yol haritası.
+> This document is the project's single reference: goals, architecture, mathematics, frequency generation, matching techniques,
+> experiment design, statistics, Chladni, discovery engine, app usage, script system, roadmap.
 
 ---
 
-## 0. İÇİNDEKİLER
+## 0. CONTENTS
 
-1. Amaç ve hipotezler
-2. Bilimsel ilkeler (değişmez kurallar)
-3. Sistem mimarisi ve dizin yapısı
-4. Veri modeli ve kanıt seviyeleri
-5. Antik kaynak veri seti (corpus)
-6. Matematik motoru — tüm formüller
-7. Frekans üretimi (Frequency Generator)
-8. Ses motoru (Audio Engine) — dalga formları ve sentez
-9. Spektral analiz (FFT, tepe bulma, özellik vektörü)
-10. Frekans eşleştirme teknikleri (Matching Engine)
-11. Sekans motoru (frekans + süre + sıra + tekrar)
-12. Puanlama (AURORA Score / DNA)
-13. Deney motoru (randomizasyon, körleme, önkayıt)
-14. İstatistik motoru (Δ, CI, d, p, düzeltme, kanıt derecesi)
-14.5 **Güç analizi (Power Engine) — deney başlamadan önce**
-15. Chladni motoru (simülasyon + gerçek görüntü + parmak izi)
-16. Keşif motoru (evrimsel arama, anomali, tarama, frekans grameri)
-17. Metin madenciliği (v2)
-18. Uygulama kullanım kılavuzu (ekran ekran)
-19. Script sistemi — CLI komut referansı ve otomasyon akışları
-20. Test ve doğrulama
-21. Güvenlik
-22. Yol haritası (Faz 0–3)
-23. Sözlük
+1. Goals and hypotheses
+2. Scientific principles (fixed rules)
+3. System architecture and directory layout
+4. Data model and evidence levels
+5. Ancient source dataset (corpus)
+6. Math engine — all formulas
+7. Frequency generation (Frequency Generator)
+8. Audio engine (Audio Engine) — waveforms and synthesis
+9. Spectral analysis (FFT, peak finding, feature vector)
+10. Frequency matching techniques (Matching Engine)
+11. Sequence engine (frequency + duration + order + repetition)
+12. Scoring (AURORA Score / DNA)
+13. Experiment engine (randomization, blinding, preregistration)
+14. Statistics engine (Δ, CI, d, p, correction, evidence grade)
+14.5 **Power analysis (Power Engine) — before the experiment starts**
+15. Chladni engine (simulation + real image + fingerprint)
+16. Discovery engine (evolutionary search, anomaly, scan, frequency grammar)
+17. Text mining (v2)
+18. App user guide (screen by screen)
+19. Script system — CLI command reference and automation flows
+20. Testing and validation
+21. Safety
+22. Roadmap (Phase 0–3)
+23. Glossary
 
 ---
 
-## 1. AMAÇ VE HİPOTEZLER
+## 1. GOALS AND HYPOTHESES
 
-### 1.1 Çıkış noktası (sohbetten)
-"432/528 Hz denedim, işe yaramadı. Belki gizli bir sistem var: antik metinlerde sayı → oran → frekans → sıra → süre şeklinde bir kod. Belki tek bir frekans değil, art arda farklı frekansları farklı sürelerde dinlemek gerekiyor. AI bu 'özel' frekansı bulabilir mi? Chladni desenleri ile frekansları eşleştirebilir miyiz?"
+### 1.1 Starting point (from the original conversation)
+"I tried 432/528 Hz and it didn't work. Maybe there is a hidden system: a code in ancient texts of the form number → ratio → frequency → order → duration. Maybe it is not a single frequency, and you need to listen to different frequencies in a row for different durations. Can AI find this 'special' frequency? Can we match frequencies with Chladni patterns?"
 
-### 1.2 İki ayrı soru (birbirine karıştırılmaz)
-| # | Soru | Türü | Nasıl cevaplanır |
+### 1.2 Two separate questions (never conflated)
+| # | Question | Type | How it is answered |
 |---|---|---|---|
-| Q1 | Antik sayı/oran/tekrar yapılarında tesadüften beklenmeyen matematiksel düzen var mı? | tarihsel + matematiksel | corpus + ratio matching + shuffled baseline |
-| Q2 | Bu yapılardan türeyen frekans+sıra+süre protokolleri, kontrol koşullarından ayrılan ölçülebilir etki üretiyor mu? | deneysel | kör randomize deney + istatistik + replikasyon |
+| Q1 | Do ancient number/ratio/repetition structures show mathematical order beyond what chance would produce? | historical + mathematical | corpus + ratio matching + shuffled baseline |
+| Q2 | Do frequency+order+duration protocols derived from these structures produce measurable effects that differ from the control conditions? | experimental | blinded randomized experiment + statistics + replication |
 
-### 1.3 Test edilebilir hipotezler
-- **H1 (tek frekans):** Belirli bir Hz (ör. 528) sessizlik/rastgele kontrolünden farklı `calm_change` üretir.
-- **H2 (sekans / "frekans grameri"):** Etki tek taşıyıcıdan değil `frekans + oran + sıra + süre + tekrar` kombinasyonundan gelir; aynı frekansların farklı sıralaması farklı sonuç verir.
-- **H3 (süre):** 5-8-13 dk (Fibonacci komşuluğu) ile 13-8-5 dk aynı frekanslarda farklı sonuç verir.
-- **H4 (Chladni):** Aynı fiziksel düzenekte aynı frekans tekrar üretilebilir desen verir (within-frequency similarity yüksek); oktav ilişkili frekanslar (432/864) benzer desen verir.
-- **H5 (davranış zinciri):** ses → ruh hâli → davranış → fırsat algısı → gözlenen sonuç ("şans") zinciri günlük verisinde izlenebilir.
-- **H0 (sıfır):** Hiçbir koşul kontrolden ayrılmaz. **Bu da geçerli bir sonuçtur ve kaydedilir.**
-
----
-
-## 2. BİLİMSEL İLKELER (DEĞİŞMEZ)
-
-1. **AI hakem değil, araçtır.** Hiçbir modül "şifalı", "enerjisi yüksek", "aurayı yükseltir" demez.
-2. **Kanıt seviyesi etiketi zorunlu:** `direct / derived / interpretive / speculative`.
-3. **"Kodu bulup metni ona uydurmak" yasak.** Önce hipotez, sonra veri; karıştırılmış (shuffled) baseline ile karşılaştırma.
-4. **Frekans ≠ tek sayı.** Stimulus = frekans + süre + sıra + geçiş + tekrar + dalga formu + genlik.
-5. **Gerçek ≠ Simülasyon.** Chladni: `SIMULATION` ve `REAL MEASUREMENT` ayrı etiket, ayrı kayıt.
-6. **Körleme.** Katılımcı koşulun gerçek Hz'ini deney bitene kadar görmez (A/B/C/D).
-7. **Önkayıt (preregistration).** Primary outcome, koşullar, tekrar, dışlama, düzeltme → veri toplamadan önce dondurulur.
-8. **Çoklu karşılaştırma.** Bonferroni/Holm; Discovery seti → Validation seti; validation olmadan "keşif" etiketi kalır.
-9. **p tek başına başarı değil.** Etki büyüklüğü + %95 güven aralığı zorunlu.
-10. **Sonuç ne çıkarsa çıksın kaydedilir.** "432 → etki yok" da bir bulgudur.
-11. **Güvenlik.** 20–20 000 Hz, genlik ≤ 0.2, ultrason yok, tıbbi iddia yok.
+### 1.3 Testable hypotheses
+- **H1 (single frequency):** a specific Hz (e.g. 528) produces a `calm_change` different from the silence/random control.
+- **H2 (sequence / "frequency grammar"):** the effect comes not from a single carrier but from the combination `frequency + ratio + order + duration + repetition`; different orderings of the same frequencies give different results.
+- **H3 (duration):** 5-8-13 min (Fibonacci neighbors) and 13-8-5 min give different results on the same frequencies.
+- **H4 (Chladni):** on the same physical rig, the same frequency gives a reproducible pattern (high within-frequency similarity); octave-related frequencies (432/864) give similar patterns.
+- **H5 (behavior chain):** the chain sound → mood → behavior → perceived opportunity → observed outcome ("luck") can be traced in the journal data.
+- **H0 (null):** no condition differs from the control. **This is also a valid result and is recorded.**
 
 ---
 
-## 3. SİSTEM MİMARİSİ
+## 2. SCIENTIFIC PRINCIPLES (FIXED)
+
+1. **AI is a tool, not a judge.** No module says "healing", "high energy" or "raises your aura".
+2. **Evidence-level label is mandatory:** `direct / derived / interpretive / speculative`.
+3. **"Finding the code and bending the text to fit it" is forbidden.** Hypothesis first, then data; comparison against a shuffled baseline.
+4. **Frequency ≠ a single number.** Stimulus = frequency + duration + order + transition + repetition + waveform + amplitude.
+5. **Real ≠ Simulation.** Chladni: `SIMULATION` and `REAL MEASUREMENT` are separate labels and separate records.
+6. **Blinding.** The participant does not see a condition's real Hz until the experiment ends (A/B/C/D).
+7. **Preregistration.** Primary outcome, conditions, repetitions, exclusions, correction → frozen before any data is collected.
+8. **Multiple comparisons.** Bonferroni/Holm; Discovery set → Validation set; without validation the label stays "discovery".
+9. **p alone is not success.** Effect size + 95% confidence interval are mandatory.
+10. **Results are recorded whatever they turn out to be.** "432 → no effect" is a finding too.
+11. **Safety.** 20–20 000 Hz, amplitude ≤ 0.2, no ultrasound, no medical claims.
+
+---
+
+## 3. SYSTEM ARCHITECTURE
 
 ```
                           ┌─────────────────────────────┐
-                          │       ANTİK KAYNAKLAR       │  corpus.json (provenance + evidence_level)
+                          │       ANCIENT SOURCES       │  corpus.json (provenance + evidence_level)
                           └──────────────┬──────────────┘
                                          ↓
                     ┌──────────── NUMBER / RATIO ENGINE ────────────┐
-                    │  sayı → çarpan → oran → cent → oktav sınıfı   │
+                    │ number → factor → ratio → cent → octave class │
                     └──────────────┬────────────────────────────────┘
                                    ↓
              ┌──────── FREQUENCY GENERATOR ────────┐      ┌──── DISCOVERY AI ────┐
-             │ base × n/d, 2^k kaydırma, aile      │ ←──→ │ evolve / anomaly /   │
+             │ base × n/d, 2^k shift, family       │ ←──→ │ evolve / anomaly /   │
              └──────────────┬─────────────────────┘      │ scan / grammar       │
                             ↓                             └──────────────────────┘
              ┌──────── SEQUENCE ENGINE ────────────┐
-             │ frekans + süre + sıra + tekrar → STM-fingerprint │
+             │ freq + duration + order + rep → STM-fingerprint  │
              └──────────────┬─────────────────────┘
                             ↓
      ┌──── AUDIO ENGINE ────┐   ┌──── SPECTRAL ────┐   ┌──── CHLADNI ────┐
@@ -104,18 +104,18 @@
      └──────────┬────────────────┘
                 ↓
      ┌──── STATISTICS ENGINE ────┐
-     │ Δ, SD, CI, Welch t, d,    │ → evidence_grade → DISCOVERY / VALIDATION → replikasyon
+     │ Δ, SD, CI, Welch t, d,    │ → evidence_grade → DISCOVERY / VALIDATION → replication
      │ Bonferroni/Holm, Spearman │
      └───────────────────────────┘
 ```
 
-### 3.1 İki uygulama katmanı
-| Katman | Teknoloji | Görev |
+### 3.1 Two application layers
+| Layer | Technology | Role |
 |---|---|---|
-| `engine/` | Python 3.11+, numpy, scipy (ops. pillow, sklearn) | Araştırma motoru, CLI, batch analiz, WAV üretimi, CSV istatistik |
-| `app/` | Capacitor 6 + React 18 + Vite + TS, react-i18next, Web Audio, Canvas, IndexedDB | Mobil uygulama (iOS/Android): oynatma, görselleştirme, kör deney, günlük, kamera |
+| `engine/` | Python 3.11+, numpy, scipy (opt. pillow, sklearn) | Research engine, CLI, batch analysis, WAV generation, CSV statistics |
+| `app/` | Capacitor 6 + React 18 + Vite + TS, react-i18next, Web Audio, Canvas, IndexedDB | Mobile app (iOS/Android): playback, visualization, blinded experiments, journal, camera |
 
-Her motor modülünün TS eşleniği vardır (aynı formüller, aynı sonuç):
+Every engine module has a TS counterpart (same formulas, same results):
 
 | Python | TypeScript |
 |---|---|
@@ -126,14 +126,14 @@ Her motor modülünün TS eşleniği vardır (aynı formüller, aynı sonuç):
 | `aurora/stats.py` | `src/core/stats.ts` |
 | `aurora/chladni.py` | `src/core/chladni.ts` |
 | `aurora/discovery.py` | `src/core/discovery.ts` |
-| `aurora/corpus.py` + `data/corpus.json` | `src/data/corpus.ts` (aynı JSON import) |
+| `aurora/corpus.py` + `data/corpus.json` | `src/data/corpus.ts` (same JSON imported) |
 | `aurora/acoustics.py` | `src/audio/engine.ts` (Web Audio) |
 | `aurora/experiment.py` | `src/screens/Experiment.tsx` (makeTrials, prereg) |
 | `aurora/power.py` | `src/core/power.ts` |
 
-> Eşdeğerlik `scripts/parity.sh` ile doğrulanır: 19 referans değer iki motorda birebir aynı çıkmalıdır.
+> Parity is verified with `scripts/parity.sh`: 19 reference values must come out identical in both engines.
 
-### 3.2 Dizin
+### 3.2 Directory layout
 ```
 .
 ├── ARCHITECTURE.md
@@ -141,35 +141,35 @@ Her motor modülünün TS eşleniği vardır (aynı formüller, aynı sonuç):
 ├── engine/
 │   ├── aurora/ models math_analysis acoustics scoring sequence experiment stats power chladni discovery corpus matching textmining cli
 │   ├── data/corpus.json      configs/{example_experiment,sequence_protocols,pilot_stage1,pilot_stage2}.json
-│   ├── tests/                out/ (üretilen WAV/CSV)
+│   ├── tests/                out/ (generated WAV/CSV)
 │   └── pyproject.toml
 ├── app/
 │   ├── src/ i18n/ core/ audio/ data/ components/ screens/ test/
 │   ├── capacitor.config.ts   package.json  vite.config.ts
 ├── scripts/ setup.sh · engine-demo.sh · build-app.sh · pilot.sh · parity.sh · parity/
-└── app/{ios,android}/  (Capacitor platformları)
+└── app/{ios,android}/  (Capacitor platforms)
 ```
 
 ---
 
-## 4. VERİ MODELİ VE KANIT SEVİYELERİ
+## 4. DATA MODEL AND EVIDENCE LEVELS
 
-### 4.1 Kanıt seviyeleri
-| Seviye | Anlam | Örnek | Puan cezası |
+### 4.1 Evidence levels
+| Level | Meaning | Example | Score penalty |
 |---|---|---|---|
-| `direct` | Birincil kaynakta açıkça geçer | Timaios 1,2,3,4,8,9,27; 2:1 oktav | 0 |
-| `derived` | Belgelenmiş ilişkiden matematiksel türev | 432 × 3/2 = 648 | −5 |
-| `interpretive` | Sonraki yorum / sayarak bulunan | 108 japa, gematria 26 | −15 |
-| `speculative` | Birincil kaynak desteği olmayan modern iddia | "528 Hz DNA onarır" | −30 |
+| `direct` | Stated explicitly in the primary source | Timaeus 1,2,3,4,8,9,27; 2:1 octave | 0 |
+| `derived` | Mathematical derivative of a documented relationship | 432 × 3/2 = 648 | −5 |
+| `interpretive` | Later interpretation / found by counting | 108 japa, gematria 26 | −15 |
+| `speculative` | Modern claim with no primary-source support | "528 Hz repairs DNA" | −30 |
 
-### 4.2 Hipotez durumu
+### 4.2 Hypothesis status
 `candidate → tested → validated | rejected`
-`validated` yalnızca **validation setinde replikasyon** sonrası.
+`validated` only after **replication in the validation set**.
 
-### 4.3 Tablolar (docs/DATA_MODEL.md)
+### 4.3 Tables (docs/DATA_MODEL.md)
 `sources, numbers, ratios, frequencies/candidates, stimuli, studies, trials, results, journal, patterns`
 
-### 4.4 Provenance kaydı (her sayı için)
+### 4.4 Provenance record (for every number)
 ```
 Number: 27
 Source: GRK-TIM (Plato, Timaeus 35b–36b)
@@ -181,64 +181,64 @@ Origin: derived
 Formula: 432 × 4/3
 Source ratio: R-4-3 (fourth)
 ```
-Böylece "576 antik metinde Hz olarak geçiyor" gibi bir hata oluşamaz.
+This makes an error such as "576 appears as Hz in an ancient text" impossible.
 
 ---
 
-## 5. ANTİK KAYNAK VERİ SETİ (corpus.json)
+## 5. ANCIENT SOURCE DATASET (corpus.json)
 
-| Uygarlık | Kaynak | Sayılar | Seviye |
+| Civilization | Source | Numbers | Level |
 |---|---|---|---|
-| Yunan | Pisagorcu gelenek (Philolaus, Archytas, Nicomachus) | 1,2,3,4 (tetraktys=10), 9:8 | direct |
-| Yunan | Platon, Timaios 35b–36b | 1,2,3,4,8,9,27; 256:243 leimma | direct |
-| Mezopotamya | 60'lık sistem | 60, 12, 6, 360 | direct/derived |
-| Mezopotamya | ETCSL tapınak ilahileri | 7 (tekrar) | interpretive |
-| Mısır | Pyramid Texts (MÖ 2350–2150) | 4, 9 (Ennead) | interpretive/direct |
-| Mısır | Book of the Dead, Spell 125 | 42 | direct (counted) |
-| Mısır | Sistrum, Harper's Songs | 3 | interpretive |
-| Vedik | Rigveda, Gayatri (RV 3.62.10) | 24 (3×8), 10 mandala, 3 (AUM) | direct/interpretive |
-| Vedik | Nāṭyaśāstra, japa | 7 svara, 22 śruti, 108 | direct/interpretive |
-| İbrani | Tanah | 7, 12, 40, 70 | direct |
-| İbrani | Gematria | 26 (YHWH), 18 (chai) | interpretive |
-| Modern | Solfeggio / 432 hareketi | 174…963, 432, 528 | speculative |
+| Greek | Pythagorean tradition (Philolaus, Archytas, Nicomachus) | 1,2,3,4 (tetraktys=10), 9:8 | direct |
+| Greek | Plato, Timaeus 35b–36b | 1,2,3,4,8,9,27; 256:243 leimma | direct |
+| Mesopotamian | Base-60 system | 60, 12, 6, 360 | direct/derived |
+| Mesopotamian | ETCSL temple hymns | 7 (repetition) | interpretive |
+| Egyptian | Pyramid Texts (2350–2150 BCE) | 4, 9 (Ennead) | interpretive/direct |
+| Egyptian | Book of the Dead, Spell 125 | 42 | direct (counted) |
+| Egyptian | Sistrum, Harper's Songs | 3 | interpretive |
+| Vedic | Rigveda, Gayatri (RV 3.62.10) | 24 (3×8), 10 mandala, 3 (AUM) | direct/interpretive |
+| Vedic | Nāṭyaśāstra, japa | 7 svara, 22 śruti, 108 | direct/interpretive |
+| Hebrew | Tanakh | 7, 12, 40, 70 | direct |
+| Hebrew | Gematria | 26 (YHWH), 18 (chai) | interpretive |
+| Modern | Solfeggio / 432 movement | 174…963, 432, 528 | speculative |
 
-**Uygarlıklar arası ortak sayılar (tanımlayıcı):** 3, 4, 7, 9, 10, 12. Bu ortaklık "gizli frekans kodu" kanıtı değildir; yalnızca adaylık gerekçesidir.
+**Numbers shared across civilizations (descriptive):** 3, 4, 7, 9, 10, 12. This overlap is not evidence of a "hidden frequency code"; it is only grounds for candidacy.
 
-**Referans oran eşleşmeleri (direct sayılardan):** 2:1, 3:2, 4:3, 9:8, 5:4, 6:5 vb. — `aurora corpus structure`.
+**Reference ratio matches (from direct numbers):** 2:1, 3:2, 4:3, 9:8, 5:4, 6:5 etc. — `aurora corpus structure`.
 
 ---
 
-## 6. MATEMATİK MOTORU — FORMÜLLER
+## 6. MATH ENGINE — FORMULAS
 
-### 6.1 Sayı teorisi
-- **Asal test:** deneme bölme, `p ≤ √n`.
-- **Asal çarpanlar:** `432 = 2⁴·3³`, `528 = 2⁴·3·11`, `639 = 3²·71`, `741 = 3·13·19`, `852 = 2²·3·71`, `963 = 3²·107`.
-- **Rakam toplamı:** `ds(n) = Σ digits`; **dijital kök:** `dr(n) = 1 + (n−1) mod 9` (n>0). Örn. `dr(528)=6`, `dr(432)=9`, `dr(639)=9`.
-- **Çarpan karmaşıklığı:** `|{farklı asal}|` → düşük karmaşıklık = basit tam sayı ilişkileri.
+### 6.1 Number theory
+- **Primality test:** trial division, `p ≤ √n`.
+- **Prime factors:** `432 = 2⁴·3³`, `528 = 2⁴·3·11`, `639 = 3²·71`, `741 = 3·13·19`, `852 = 2²·3·71`, `963 = 3²·107`.
+- **Digit sum:** `ds(n) = Σ digits`; **digital root:** `dr(n) = 1 + (n−1) mod 9` (n>0). E.g. `dr(528)=6`, `dr(432)=9`, `dr(639)=9`.
+- **Factor complexity:** `|{distinct primes}|` → low complexity = simple integer relationships.
 
-### 6.2 Oktav eşdeğerliği
+### 6.2 Octave equivalence
 ```
-octave_reduce(f) = f · 2^k  öyle ki  1 ≤ f·2^k < 2
-octave_class(f)  = octave_reduce(f)          (ör. 528 → 1.03125, 432 → 1.6875, 864 → 1.6875)
+octave_reduce(f) = f · 2^k  such that  1 ≤ f·2^k < 2
+octave_class(f)  = octave_reduce(f)          (e.g. 528 → 1.03125, 432 → 1.6875, 864 → 1.6875)
 ```
-Aynı oktav sınıfı = aynı perde sınıfı (432 ≡ 864 ≡ 216).
+Same octave class = same pitch class (432 ≡ 864 ≡ 216).
 
-### 6.3 Cent (perde uzaklığı)
+### 6.3 Cents (pitch distance)
 ```
 cents(f1, f2) = 1200 · log2(f1 / f2)
-1 oktav = 1200¢, 1 yarım ses (ET) = 100¢, algısal eşik ≈ 5–8¢
+1 octave = 1200¢, 1 semitone (ET) = 100¢, perceptual threshold ≈ 5–8¢
 ```
-Örnek: `cents(528, 523.25)` = 15.6¢ (528, C5=523.25'ten 15.6¢ tiz).
+Example: `cents(528, 523.25)` = 15.6¢ (528 is 15.6¢ sharp of C5=523.25).
 
-### 6.4 Nota eşleme
+### 6.4 Note mapping
 ```
 midi = round(69 + 12·log2(f / A4))
-nota = NAMES[midi mod 12] + (⌊midi/12⌋ − 1)
+note = NAMES[midi mod 12] + (⌊midi/12⌋ − 1)
 ```
-A4 = 440 (standart) ve A4 = 432 (alternatif) iki ayrı sütun; 432 = A4 (A4=432), 528 = C5 (her ikisinde).
+A4 = 440 (standard) and A4 = 432 (alternative) are two separate columns; 432 = A4 (A4=432), 528 = C5 (in both).
 
-### 6.5 Referans oranlar (Pisagorcu + saf entonasyon)
-| Etiket | Oran | Cent |
+### 6.5 Reference ratios (Pythagorean + just intonation)
+| Label | Ratio | Cents |
 |---|---|---|
 | unison | 1:1 | 0 |
 | octave | 2:1 | 1200 |
@@ -249,67 +249,67 @@ A4 = 440 (standart) ve A4 = 432 (alternatif) iki ayrı sütun; 432 = A4 (A4=432)
 | minor_third_just | 6:5 | 315.641 |
 | major_sixth_just | 5:3 | 884.359 |
 | minor_seventh_harmonic | 7:4 | 968.826 |
-| leimma (Timaios) | 256:243 | 90.225 |
+| leimma (Timaeus) | 256:243 | 90.225 |
 
-**Oran uzaklığı:** `err = cents(octave_reduce(f), octave_reduce(n/d))`, tüm referanslar için, küçükten büyüğe.
+**Ratio distance:** `err = cents(octave_reduce(f), octave_reduce(n/d))`, for all references, in ascending order.
 
-### 6.6 Sayı çiftlerinden oran çıkarma
+### 6.6 Extracting ratios from number pairs
 ```
 for (a,b) in pairs(numbers): g = gcd(a,b); ratio = (max/g):(min/g)
 match if cents(octave_reduce(ratio), octave_reduce(ref)) ≤ 8¢
 ```
-Örn. Timaios {1,2,3,4,8,9,27} → 2:1, 3:2, 4:3, 9:8, 27:8 (=27:8 → oktav indirgenince 27:16 = 905.9¢, Pisagorcu büyük altılı).
+E.g. Timaeus {1,2,3,4,8,9,27} → 2:1, 3:2, 4:3, 9:8, 27:8 (=27:8 → octave-reduced to 27:16 = 905.9¢, the Pythagorean major sixth).
 
-### 6.7 Harmonik seri
+### 6.7 Harmonic series
 ```
 h_k = k · f0,  k = 1..8
 528 → 528, 1056, 1584, 2112, 2640, 3168, 3696, 4224
 ```
-Harmonikler arası oranlar: 2:1, 3:2, 4:3, 5:4, 6:5 … (doğal referans oranların kaynağı budur).
+Ratios between harmonics: 2:1, 3:2, 4:3, 5:4, 6:5 … (this is where the natural reference ratios come from).
 
-### 6.8 Timaios dizileri
-Çift dizi `1,2,4,8` (2ⁿ) ve üçlü dizi `1,3,9,27` (3ⁿ). Aralarındaki oranlar: aritmetik/harmonik ortalamalarla 3:2 ve 4:3 dolduruluyor (Timaios 36a). Bu, `ratios_between` ile otomatik çıkarılır.
+### 6.8 Timaeus sequences
+The double sequence `1,2,4,8` (2ⁿ) and the triple sequence `1,3,9,27` (3ⁿ). The intervals between them are filled in with 3:2 and 4:3 via the arithmetic/harmonic means (Timaeus 36a). This is extracted automatically by `ratios_between`.
 
 ---
 
-## 7. FREKANS ÜRETİMİ (FREQUENCY GENERATOR)
+## 7. FREQUENCY GENERATION (FREQUENCY GENERATOR)
 
-### 7.1 Sayıdan frekansa (2ᵏ kaydırma)
+### 7.1 From number to frequency (2ᵏ shift)
 ```
-f = N · 2^k   öyle ki  lo ≤ f ≤ hi   (varsayılan 100–1000 Hz)
-27  → 27·2⁴ = 432        (! 27 → 432, Timaios'un en büyük sayısı)
+f = N · 2^k   such that  lo ≤ f ≤ hi   (default 100–1000 Hz)
+27  → 27·2⁴ = 432        (! 27 → 432, the largest number in the Timaeus)
 108 → 108·2² = 432
 7   → 7·2⁶  = 448
 12  → 12·2⁵ = 384
 40  → 40·2³ = 320
 42  → 42·2³ = 336
 ```
-> Not: `27·16 = 432` ve `108·4 = 432` matematiksel olarak doğrudur; **bu antik metinlerin 432 Hz bildiği anlamına gelmez** (Hz modern birimdir). Etiket: `derived`.
+> Note: `27·16 = 432` and `108·4 = 432` are mathematically correct; **this does not mean the ancient texts knew 432 Hz** (Hz is a modern unit). Label: `derived`.
 
-### 7.2 Oran ailesi
+### 7.2 Ratio family
 ```
-family(base) = { label: base · n/d  → duyulabilir aralığa 2^k }
+family(base) = { label: base · n/d  → 2^k into the audible range }
 family(432): octave 864, fifth 648, fourth 576, major_second 486, major_third 540, minor_third 518.4, sixth 720, seventh 756
 family(528): 1056, 792, 704, 594, 660, 633.6, 880, 924
 ```
 
-### 7.3 Aday üretim kaynakları
-| Kaynak | Etiket | Örnek |
+### 7.3 Candidate sources
+| Source | Label | Example |
 |---|---|---|
-| Popüler iddialar | popular / speculative | 174…963 |
-| Corpus sayıları × 2ᵏ | derived | 27→432, 42→336 |
-| Corpus oranları × base | derived | 432×3/2=648 |
-| Kullanıcı | user | 417.37 |
+| Popular claims | popular / speculative | 174…963 |
+| Corpus numbers × 2ᵏ | derived | 27→432, 42→336 |
+| Corpus ratios × base | derived | 432×3/2=648 |
+| User | user | 417.37 |
 | Discovery (evolve/scan/anomaly) | discovery | 431.8, 529.1 |
 
-### 7.4 Sınırlar
-`20 ≤ f ≤ 20 000 Hz`; ultrason üretilmez; uygulamada slider logaritmik (`log2` ölçekli).
+### 7.4 Limits
+`20 ≤ f ≤ 20 000 Hz`; no ultrasound is generated; in the app the slider is logarithmic (`log2` scale).
 
 ---
 
-## 8. SES MOTORU (AUDIO ENGINE)
+## 8. AUDIO ENGINE
 
-### 8.1 Dalga formları
+### 8.1 Waveforms
 ```
 sine:      x(t) = A·sin(2πft)
 triangle:  x = 4·|φ − 0.5| − 1,   φ = (ft) mod 1
@@ -318,218 +318,218 @@ saw:       x = 2φ − 1
 harmonic:  x = Σ a_k · sin(2π k f t), normalize → A
 AM:        x = A·sin(2πft) · [1 − m + m·(0.5 + 0.5·sin(2π f_m t))]
 binaural:  L = sin(2πft), R = sin(2π(f+Δ)t)      (Δ = beat Hz)
-sweep:     logaritmik chirp f0 → f1
+sweep:     logarithmic chirp f0 → f1
 silence:   zeros
 ```
-Zarf: 20 ms attack, 80 ms release (tıklama önleme). **A ≤ 0.2** (MAX_AMPLITUDE) — kod seviyesinde kilit.
+Envelope: 20 ms attack, 80 ms release (click prevention). **A ≤ 0.2** (MAX_AMPLITUDE) — locked at the code level.
 
 ### 8.2 Python (WAV)
 `aurora tone 528 --seconds 20 --waveform sine --output out/528.wav` → 48 kHz, 16-bit PCM.
-`render_stimulus(stim)` sekansı adım + boşluk + tekrar ile birleştirir.
+`render_stimulus(stim)` joins a sequence from steps + gaps + repetitions.
 
-### 8.2b Frekans aralığı — infrasesten ultrasese
-| Bant | Aralık | Duyulur mu | Not |
+### 8.2b Frequency range — from infrasound to ultrasound
+| Band | Range | Audible? | Note |
 |---|---|---|---|
-| İnfrases | 0.1 – 20 Hz | hayır | Titreşim olarak hissedilebilir; normal hoparlör basamaz |
-| Bas | 20 – 250 Hz | evet | |
-| Orta | 250 – 4 000 Hz | evet | İnsan sesi ve çoğu müzik burada |
-| Tiz | 4 – 20 kHz | evet | |
-| Ultrases | 20 – 96 kHz | hayır | Nyquist sınırı: 48 kHz cihazda üst tavan 24 kHz |
+| Infrasound | 0.1 – 20 Hz | no | Can be felt as vibration; normal speakers cannot reproduce it |
+| Bass | 20 – 250 Hz | yes | |
+| Mid | 250 – 4 000 Hz | yes | The human voice and most music live here |
+| Treble | 4 – 20 kHz | yes | |
+| Ultrasound | 20 – 96 kHz | no | Nyquist limit: on a 48 kHz device the ceiling is 24 kHz |
 
-Uygulama tüm aralığı üretir ve analiz eder; duyulamayan/üretilemeyen bantlarda
-**dürüst uyarı** gösterir (`isRenderable`, `bandOf`). Slider logaritmiktir.
+The app generates and analyzes the full range; for inaudible/unreproducible bands it shows an
+**honest warning** (`isRenderable`, `bandOf`). The slider is logarithmic.
 
-### 8.2c Çok katmanlı ses (frekans yığma)
-Her katmanın kendi osilatör + kazanç düğümü vardır, hepsi ortak master'a karışır:
+### 8.2c Multi-layer audio (frequency stacking)
+Each layer has its own oscillator + gain node, and all of them mix into a shared master:
 ```
-LIVE katmanı  → slider'ın sürdüğü canlı frekans (silinemez)
-+ katman      → o anki frekansı SABİTLER (slider artık etkilemez)
+LIVE layer    → the live frequency driven by the slider (cannot be deleted)
++ layer       → FREEZES the current frequency (the slider no longer affects it)
 ```
-**Genlik normalizasyonu:** N katman için her biri `1/√N` ile ölçeklenir — aksi hâlde
-toplam sinyal klipslenir (bozulur, gürültü üretir). Master kazanç yine ≤ 0.2.
+**Amplitude normalization:** for N layers, each one is scaled by `1/√N` — otherwise the
+summed signal clips (distorts, produces noise). The master gain is still ≤ 0.2.
 
-Örnek: 432 + 528 + 639 Hz aynı anda → akor benzeri yapı; her katman ayrı sessize alınabilir.
+Example: 432 + 528 + 639 Hz at once → a chord-like structure; each layer can be muted separately.
 
-### 8.2d Kesin durdurma
-`setTargetAtTime` **üstel** bir yaklaşımdır; matematiksel olarak hiçbir zaman tam sıfıra inmez.
-Bu, "durdurdum ama hâlâ çok hafif ses var" sorununa yol açar. Çözüm:
+### 8.2d Hard stop
+`setTargetAtTime` is an **exponential** approach; mathematically it never reaches zero.
+This causes the "I stopped it but a very faint sound remains" problem. Fix:
 ```
-stop()   → kısa rampa, ardından cancelScheduledValues + setValueAtTime(0)
-panic()  → anında sustur, osilatörleri kapat, düğümleri temizle
+stop()   → short ramp, then cancelScheduledValues + setValueAtTime(0)
+panic()  → silence immediately, shut down oscillators, clear nodes
 ```
-Panik butonu Ana, Sekans ve Deney ekranlarında bulunur.
+The panic button is on the Home, Sequence and Experiment screens.
 
-### 8.3 Uygulama (Web Audio)
+### 8.3 App (Web Audio)
 `OscillatorNode → GainNode → AnalyserNode → destination`
-- `setTargetAtTime` ile yumuşak frekans/genlik geçişi
-- `playStimulus()` zamanlayıcı ile adımları oynatır; kör deneyde Hz callback UI'ya gösterilmez
-- `AnalyserNode.fftSize = 4096` → waveform (`getFloatTimeDomainData`) + spektrum (`getByteFrequencyData`)
+- Smooth frequency/amplitude transitions with `setTargetAtTime`
+- `playStimulus()` plays the steps with a timer; in a blinded experiment the Hz callback is not shown in the UI
+- `AnalyserNode.fftSize = 4096` → waveform (`getFloatTimeDomainData`) + spectrum (`getByteFrequencyData`)
 
-### 8.4 Her stimulus ayrı koşuldur
-"528 Hz sine" ≠ "528 Hz içeren müzik" ≠ "528 Hz kare dalga". Waveform, genlik, süre, harmonik içerik kayda girer; parmak izi (STM-…) değişir.
+### 8.4 Every stimulus is a separate condition
+"528 Hz sine" ≠ "music containing 528 Hz" ≠ "528 Hz square wave". Waveform, amplitude, duration and harmonic content are recorded; the fingerprint (STM-…) changes.
 
 ---
 
-## 9. SPEKTRAL ANALİZ
+## 9. SPECTRAL ANALYSIS
 
 ```
 x[n] · hann[n] → rFFT → |X[k]|,  f_k = k · sr / N
 normalize: |X| / max|X|
-peaks: find_peaks(|X|, distance, height=0.01) → ilk 10 (büyüklüğe göre)
+peaks: find_peaks(|X|, distance, height=0.01) → top 10 (by magnitude)
 ```
-**Özellik vektörü (ML için):**
+**Feature vector (for ML):**
 ```
 [ fundamental_hz, harmonic_2, harmonic_3, spectral_centroid, spectral_bandwidth,
   rms, crest_factor, duration_s, silence_ratio ]
 spectral_centroid = Σ f·P / Σ P,  bandwidth = sqrt(Σ (f−c)²·P / Σ P),  crest = peak/rms
 ```
-Kullanım: üretilen WAV'ın gerçekten 528 Hz olduğunu doğrulamak (`aurora analyze-audio out/528.wav` → 528.0 Hz, mag 1.0).
+Use: verifying that a generated WAV really is 528 Hz (`aurora analyze-audio out/528.wav` → 528.0 Hz, mag 1.0).
 
 ---
 
-## 10. FREKANS EŞLEŞTİRME TEKNİKLERİ (MATCHING ENGINE)
+## 10. FREQUENCY MATCHING TECHNIQUES (MATCHING ENGINE)
 
-| # | Teknik | Formül / Yöntem | Ne için | Komut |
+| # | Technique | Formula / Method | Purpose | Command |
 |---|---|---|---|---|
-| 1 | **Cent uzaklığı** | `c = |1200·log2(f1/f2)|`, eşleşme `c ≤ 8¢` | İki frekans algısal olarak aynı mı | `aurora match f1 f2` |
-| 2 | **Oktav eşdeğerliği** | `c' = min(c, 1200−c)` oktav indirgenmiş | 432 ≡ 864 ≡ 216 | `match` (cents_octave) |
-| 3 | **Rasyonel oran** | `f1/f2 ≈ n/d`, payda ≤ 16 (sürekli kesir / `Fraction.limit_denominator`), hata cent, referans etiketi, karmaşıklık `n+d` | 648:432 → 3:2 "fifth" | `match` (rational) |
-| 4 | **Harmonik ilişki** | `f1 ≈ k·f2` veya ortak harmonik `p·f1 ≈ q·f2` (min p+q) | 1056 = 2×528; 432 ve 648 → 2·648=3·432=1296 | `match` (harmonic) |
-| 5 | **Spektral tepe eşleştirme** | Ölçülen tepe ↔ hedef Hz, tolerans 15¢ | Kayıt/hoparlör gerçekten hedefi üretiyor mu | `spectral_match(peaks, targets)` |
-| 6 | **Sekans DTW** | Dynamic Time Warping, cent metriği, `(n+m)` normalize | Farklı uzunlukta protokoller benzer mi | `aurora match-sequence --a … --b …` |
-| 7 | **Geçiş profili (transpozisyon-bağımsız)** | `Δ_i = 1200·log2(f_{i+1}/f_i)`; DTW profil üzerinde | 432→528→639 ile 864→1056→1278 aynı "gramer" | `match-sequence` |
-| 8 | **Desen parmak izi benzerliği** | `1 − ‖v_a − v_b‖ / √dim`, v = [sym, radial, complexity, density, nodes/64, angle/180] | Chladni A ↔ B (%87 gibi) | `aurora pattern --compare-sim` |
-| 9 | **Maske IoU** | `|A∩B| / |A∪B|` (yeniden örnekleme) | Piksel bazlı desen benzerliği | `chladni.mask_similarity` |
-| 10 | **Özellik-uzayı kümeleme** | k-means (numpy), z-normalize feature vector | 100 000 aday → küme; 432→Pattern 17 gibi | `matching.cluster_frequencies` |
-| 11 | **Anomali** | z-score Öklid uzaklığı > μ + zσ | Çoğunluktan ayrılan aday | `aurora anomalies …` |
-| 12 | **Corpus sayı eşleme** | tam sayı = corpus value | Tarihsel puan | `scoring.historical_from_corpus` |
+| 1 | **Cent distance** | `c = |1200·log2(f1/f2)|`, match if `c ≤ 8¢` | Are two frequencies perceptually the same? | `aurora match f1 f2` |
+| 2 | **Octave equivalence** | `c' = min(c, 1200−c)`, octave-reduced | 432 ≡ 864 ≡ 216 | `match` (cents_octave) |
+| 3 | **Rational ratio** | `f1/f2 ≈ n/d`, denominator ≤ 16 (continued fraction / `Fraction.limit_denominator`), error in cents, reference label, complexity `n+d` | 648:432 → 3:2 "fifth" | `match` (rational) |
+| 4 | **Harmonic relation** | `f1 ≈ k·f2` or shared harmonic `p·f1 ≈ q·f2` (min p+q) | 1056 = 2×528; 432 and 648 → 2·648=3·432=1296 | `match` (harmonic) |
+| 5 | **Spectral peak matching** | Measured peak ↔ target Hz, tolerance 15¢ | Does the recording/speaker really produce the target? | `spectral_match(peaks, targets)` |
+| 6 | **Sequence DTW** | Dynamic Time Warping, cent metric, `(n+m)`-normalized | Are protocols of different lengths similar? | `aurora match-sequence --a … --b …` |
+| 7 | **Transition profile (transposition-invariant)** | `Δ_i = 1200·log2(f_{i+1}/f_i)`; DTW on the profile | 432→528→639 and 864→1056→1278 share the same "grammar" | `match-sequence` |
+| 8 | **Pattern fingerprint similarity** | `1 − ‖v_a − v_b‖ / √dim`, v = [sym, radial, complexity, density, nodes/64, angle/180] | Chladni A ↔ B (e.g. 87%) | `aurora pattern --compare-sim` |
+| 9 | **Mask IoU** | `|A∩B| / |A∪B|` (resampled) | Pixel-wise pattern similarity | `chladni.mask_similarity` |
+| 10 | **Feature-space clustering** | k-means (numpy), z-normalized feature vector | 100 000 candidates → clusters; e.g. 432→Pattern 17 | `matching.cluster_frequencies` |
+| 11 | **Anomaly** | z-score Euclidean distance > μ + zσ | Candidates that stand apart from the majority | `aurora anomalies …` |
+| 12 | **Corpus number matching** | integer = corpus value | Historical score | `scoring.historical_from_corpus` |
 
-**Eşik önerileri:** algısal 5–8¢, kayıt doğrulama 15¢, sekans 50¢, desen benzerliği ≥ 0.8 "aynı mod".
+**Suggested thresholds:** perceptual 5–8¢, recording verification 15¢, sequence 50¢, pattern similarity ≥ 0.8 "same mode".
 
-**Uygulamada:** Analyze ekranı → "Eşleştirme" kartı (1–4), Lab → Chladni (8, 9), Lab → Discovery (10, 11), Sequence → geçiş profili (7).
+**In the app:** Analyze screen → "Matching" card (1–4), Lab → Chladni (8, 9), Lab → Discovery (10, 11), Sequence → transition profile (7).
 
 ---
 
-## 11. SEKANS MOTORU
+## 11. SEQUENCE ENGINE
 
-### 11.1 Stimulus tanımı
+### 11.1 Stimulus definition
 ```json
 { "sequence": [432, 528, 639], "durations": [300, 480, 780], "gap_s": 0.5,
   "repetitions": 1, "waveform": "sine", "amplitude": 0.15, "sample_rate": 48000 }
-→ stimulus_id = "STM-" + sha1(payload)[:10]      (deterministik parmak izi)
+→ stimulus_id = "STM-" + sha1(payload)[:10]      (deterministic fingerprint)
 total_seconds = (Σ dur + gap·(n−1)) · repetitions = 1561 s
 ```
 
-### 11.2 Karşılaştırma seti (her hipotez için 5 koşul)
-| Koşul | İçerik | Test ettiği şey |
+### 11.2 Comparison set (5 conditions per hypothesis)
+| Condition | Content | What it tests |
 |---|---|---|
-| A_forward | 432→528→639 / 5-8-13 dk | hipotez |
-| B_reversed | aynı frekans, 13-8-5 dk | süre sırası |
-| C_single | 432 × 26 dk | sekans mı tek frekans mı |
-| D_random | rastgele 3 frekans (100–1000) / 5-8-13 | frekansın kendisi |
-| E_silence | sessizlik / 5-8-13 | genel dinleme/oturma etkisi |
+| A_forward | 432→528→639 / 5-8-13 min | the hypothesis |
+| B_reversed | same frequencies, 13-8-5 min | duration order |
+| C_single | 432 × 26 min | sequence vs. single frequency |
+| D_random | 3 random frequencies (100–1000) / 5-8-13 | the frequency itself |
+| E_silence | silence / 5-8-13 | general listening/sitting effect |
 
 `aurora protocols 432 528 639 --minutes 5 8 13 --seed 0`
 
-### 11.3 Permütasyon
-n frekans → n! sıralama (`permutations_of`). 3 frekans = 6 protokol; süre permütasyonuyla 36.
+### 11.3 Permutations
+n frequencies → n! orderings (`permutations_of`). 3 frequencies = 6 protocols; 36 with duration permutations.
 
 ---
 
-## 12. PUANLAMA (AURORA SCORE)
+## 12. SCORING (AURORA SCORE)
 
 ```
 mathematical_score (0–40):
-  +5  tam sayı
-  +max(0, 10 − 2·|farklı asal|)
-  +25 en yakın referans oran ≤ 8¢ | +10 ≤ 25¢
+  +5  integer
+  +max(0, 10 − 2·|distinct primes|)
+  +25 nearest reference ratio ≤ 8¢ | +10 ≤ 25¢
 
 historical_score (0–40):
-  min(30, 5·kaynak sayısı) + (10 if explicit) − ceza(evidence_level)
+  min(30, 5·source count) + (10 if explicit) − penalty(evidence_level)
 
-exploratory_score = math + historical            ← yalnızca sıralama
-experimental_score = NULL (deney gerekli)
-replication_score  = NULL (validation gerekli)
+exploratory_score = math + historical            ← ranking only
+experimental_score = NULL (requires an experiment)
+replication_score  = NULL (requires validation)
 ```
-Örnekler: 432 → M 13 + H 0 (speculative → 0) = 13; 27 → M 5+8+… ; 528 → M 5+4=9, H 0.
-**Hiçbir puan "şifa" anlamına gelmez** — her çıktıda `warning` alanı vardır.
+Examples: 432 → M 13 + H 0 (speculative → 0) = 13; 27 → M 5+8+… ; 528 → M 5+4=9, H 0.
+**No score means "healing"** — every output has a `warning` field.
 
-AURORA DNA (uygulama Home): Math / Historical / Acoustic / Experimental / Replication çubukları.
+AURORA DNA (app Home): Math / Historical / Acoustic / Experimental / Replication bars.
 
 ---
 
-## 13. DENEY MOTORU
+## 13. EXPERIMENT ENGINE
 
-### 13.1 Önkayıt kontrol listesi (7 madde, hepsi ✓ olmadan "Dondur" pasif)
-1. primary outcome tanımlı (`calm|energy|focus|motivation|sleepiness|restlessness`)
-2. birincil karşılaştırma tanımlı (≥2 koşul, ≥1 kontrol)
-3. randomizasyon tanımlı (tohumlu shuffle)
-4. körleme tanımlı (A/B/C etiketleri; Hz gizli)
-5. dışlama kuralları yazılı
-6. çoklu karşılaştırma planı (bonferroni)
-7. analiz kodu unblind öncesi donmuş (`frozen_at`)
+### 13.1 Preregistration checklist (7 items; "Freeze" stays disabled until all are ✓)
+1. primary outcome defined (`calm|energy|focus|motivation|sleepiness|restlessness`)
+2. primary comparison defined (≥2 conditions, ≥1 control)
+3. randomization defined (seeded shuffle)
+4. blinding defined (A/B/C labels; Hz hidden)
+5. exclusion rules written down
+6. multiple-comparison plan (bonferroni)
+7. analysis code frozen before unblinding (`frozen_at`)
 
-### 13.2 Randomizasyon
+### 13.2 Randomization
 ```
-order = shuffle(conditions, seed + repetition_index)      # her tekrar farklı sıra
-labels = shuffle(A,B,C,…, seed ^ 0x5EED)                  # gerçek koşul → anonim harf
-latin_square(n) → n sıra, her koşul her pozisyonda 1 kez  # sıra etkisi dengeleme
+order = shuffle(conditions, seed + repetition_index)      # different order for each repetition
+labels = shuffle(A,B,C,…, seed ^ 0x5EED)                  # real condition → anonymous letter
+latin_square(n) → n orders, each condition once in each position  # order-effect counterbalancing
 ```
 
-### 13.3 Oturum akışı
-`PRE (6 × 0–10) → DİNLE (Hz gizli, ilerleme çubuğu) → POST (6 × 0–10) → not → kaydet`
+### 13.3 Session flow
+`PRE (6 × 0–10) → LISTEN (Hz hidden, progress bar) → POST (6 × 0–10) → note → save`
 `change = post − pre`
 
 ### 13.4 Discovery / Validation
 ```
-10 000 aday → 8 000 discovery → 50 finalist → 500 validation trial → 10 confirmed
+10 000 candidates → 8 000 discovery → 50 finalists → 500 validation trials → 10 confirmed
 ```
-Discovery setinde "keşif" → validation setinde replikasyon → "validated".
+"discovery" in the discovery set → replication in the validation set → "validated".
 
-### 13.5 Fizyolojik (v2)
-HR, HRV (RMSSD), uyku, hareket, solunum, deri iletkenliği — Apple Health CSV import.
+### 13.5 Physiological (v2)
+HR, HRV (RMSSD), sleep, movement, respiration, skin conductance — Apple Health CSV import.
 
 ---
 
-## 14. İSTATİSTİK MOTORU
+## 14. STATISTICS ENGINE
 
 ```
-Koşul başına Δ = post − pre (primary outcome)
+Per-condition Δ = post − pre (primary outcome)
 mean, SD (ddof=1), SE = SD/√n
-%95 CI = mean ± t_{0.975, n−1} · SE
-Welch t (koşul vs kontrol): t = (m1−m2)/√(s1²/n1 + s2²/n2),  df Welch–Satterthwaite
+95% CI = mean ± t_{0.975, n−1} · SE
+Welch t (condition vs control): t = (m1−m2)/√(s1²/n1 + s2²/n2),  df Welch–Satterthwaite
 Cohen d = (m1−m2) / s_pooled,  s_pooled = √[((n1−1)s1² + (n2−1)s2²)/(n1+n2−2)]
-Bonferroni: p_adj = min(1, p·k),  k = koşul sayısı − 1
-Holm: sıralı p_(i) · (m − i + 1), kümülatif max
-Sıra etkisi: Spearman ρ (order_index, Δ)
-Günlük: Spearman ρ (exposure_t, Σ olay_{t+1})
+Bonferroni: p_adj = min(1, p·k),  k = number of conditions − 1
+Holm: ordered p_(i) · (m − i + 1), cumulative max
+Order effect: Spearman ρ (order_index, Δ)
+Journal: Spearman ρ (exposure_t, Σ events_{t+1})
 ```
-**Kanıt derecesi**
-| n | p_adj | |d| | derece |
+**Evidence grade**
+| n | p_adj | |d| | grade |
 |---|---|---|---|
 | <5 | — | — | insufficient |
-| ≥5 | <0.05 | ≥0.5 | discovery (replikasyon varsa validated) |
+| ≥5 | <0.05 | ≥0.5 | discovery (validated if replicated) |
 | ≥5 | <0.10 | ≥0.3 | weak_signal |
-| ≥5 | aksi | — | null |
+| ≥5 | otherwise | — | null |
 
-Uygulamada `stats.ts`: t-CDF düzenli tamamlanmamış beta ile (Lanczos gamma), Python'da `scipy.stats`.
+In the app, `stats.ts` computes the t-CDF via the regularized incomplete beta function (Lanczos gamma); Python uses `scipy.stats`.
 
 ---
 
-## 14.5 GÜÇ ANALİZİ (POWER ENGINE) — deney BAŞLAMADAN önce
+## 14.5 POWER ANALYSIS (POWER ENGINE) — BEFORE the experiment starts
 
-> Bu bölüm Faz 1 uygulamasında eklendi. Sebebi somut bir bulgu: **n=5 ile d=1.84 gibi
-> çok büyük bir gerçek etki bile Bonferroni sonrası p=0.063'te kaldı** — yani yakalanamadı.
+> This section was added during the Phase 1 implementation. The reason is a concrete finding: **with n=5, even a very
+> large true effect such as d=1.84 stayed at p=0.063 after Bonferroni** — i.e. it was not detected.
 
-### 14.5.1 Neden zorunlu
-Yetersiz güçle yürütülen çalışma iki yönde de yanıltır:
-- Gerçek etki varsa kaçırılır → yanlışlıkla "etki yok" denir
-- "Etki yok" sonucu **kanıt sanılır** → oysa hiçbir şey gösterilmemiştir
+### 14.5.1 Why it is mandatory
+An underpowered study misleads in both directions:
+- A real effect is missed → "no effect" is wrongly concluded
+- The "no effect" result is **mistaken for evidence** → when in fact nothing has been shown
 
-Bu yüzden `preregistration` artık hedef etki büyüklüğü ve gücü de içermelidir.
+This is why the `preregistration` must now also include the target effect size and power.
 
-### 14.5.2 Güç tablosu (Welch t + Bonferroni k=3, α=0.05, simülasyon)
-| n/koşul | d=0.5 | d=0.8 | d=1.0 | d=1.5 | d=2.0 |
+### 14.5.2 Power table (Welch t + Bonferroni k=3, α=0.05, simulation)
+| n/condition | d=0.5 | d=0.8 | d=1.0 | d=1.5 | d=2.0 |
 |---:|---:|---:|---:|---:|---:|
 | 5 | 4% | 8% | 12% | 30% | 54% |
 | 10 | 8% | 23% | 37% | 76% | 95% |
@@ -537,251 +537,251 @@ Bu yüzden `preregistration` artık hedef etki büyüklüğü ve gücü de içer
 | 20 | 19% | 51% | 73% | 98% | 100% |
 | 30 | 30% | 72% | 91% | 100% | 100% |
 
-### 14.5.3 %80 güç için gereken örneklem
-| Hedef d | n/koşul (k=3) | Toplam (4 koşul) | Süre (10 dk/deneme) |
+### 14.5.3 Sample size required for 80% power
+| Target d | n/condition (k=3) | Total (4 conditions) | Duration (10 min/trial) |
 |---:|---:|---:|---:|
-| 0.5 | 88 | 352 | ~70 saat |
-| 0.8 | 35 | 140 | ~23 saat |
-| 1.0 | 23 | 92 | ~18 saat |
-| 1.5 | 11 | 44 | ~8 saat |
+| 0.5 | 88 | 352 | ~70 hours |
+| 0.8 | 35 | 140 | ~23 hours |
+| 1.0 | 23 | 92 | ~18 hours |
+| 1.5 | 11 | 44 | ~8 hours |
 
-### 14.5.4 Kritik tasarım sonucu: az koşul > çok koşul
-| Tasarım | k | n/koşul (d=0.8, %80) | Toplam süre |
+### 14.5.4 Key design consequence: fewer conditions > more conditions
+| Design | k | n/condition (d=0.8, 80%) | Total duration |
 |---|---:|---:|---:|
-| 4 koşul | 3 | 35 | 23 saat |
-| 3 koşul | 2 | 21 (d=1.0) | 10.5 saat |
-| **2 koşul** | **1** | **26** | **8.7 saat** |
+| 4 conditions | 3 | 35 | 23 hours |
+| 3 conditions | 2 | 21 (d=1.0) | 10.5 hours |
+| **2 conditions** | **1** | **26** | **8.7 hours** |
 
-> Aynı güç için 2 koşullu tasarım 4 koşulludan **2.7 kat** daha ekonomiktir.
-> Bu, "10 000 frekans test edelim" fikrinin neden istatistiksel olarak kendini
-> baltaladığının sayısal kanıtıdır: her ek koşul çoklu karşılaştırma cezasını artırır.
+> For the same power, the 2-condition design is **2.7×** cheaper than the 4-condition one.
+> This is the numerical proof of why the idea of "let's test 10 000 frequencies" undermines
+> itself statistically: every extra condition increases the multiple-comparison penalty.
 
 ### 14.5.5 API
 ```python
-power.power_two_sample(n, effect_d, comparisons, alpha, sims)  # yakalama olasılığı
-power.required_n(effect_d, comparisons, target_power)          # gereken n
+power.power_two_sample(n, effect_d, comparisons, alpha, sims)  # detection probability
+power.required_n(effect_d, comparisons, target_power)          # required n
 power.detectable_effect(n, comparisons, target_power)          # MDE
-power.plan(conditions, effect_d, target_power, minutes)        # tam plan
+power.plan(conditions, effect_d, target_power, minutes)        # full plan
 ```
 ```bash
 aurora power --conditions 4 --effect 0.8 --table-n 5 10 20 35
 ```
-Uygulamada: Deney → Kurulum ekranında canlı güç paneli; %80 altında **kırmızı uyarı** ve
-önerilen tekrar sayısı. Güç bilgisi `Study.design` içinde saklanır ve Sonuçlar ekranında
-tekrar gösterilir — böylece "etki yok" sonucu bağlamsız okunamaz.
+In the app: a live power panel on the Experiment → Setup screen; below 80%, a **red warning** and a
+recommended repetition count. The power information is stored in `Study.design` and shown again on the
+Results screen — so a "no effect" result can never be read without context.
 
 ---
 
-## 15. CHLADNI MOTORU — GERÇEK PLAKA FİZİĞİ
+## 15. CHLADNI ENGINE — REAL PLATE PHYSICS
 
-### 15.1 En önemli fiziksel gerçek
-> **Bir Chladni deseni frekansın tek başına fonksiyonu DEĞİLDİR.**
-> Aynı 528 Hz, farklı levhada tamamen farklı desen verir.
+### 15.1 The most important physical fact
+> **A Chladni pattern is NOT a function of frequency alone.**
+> The same 528 Hz produces a completely different pattern on a different plate.
 
-Deseni belirleyen: **malzeme** (E, ρ, ν) · **kalınlık** h · **kenar uzunluğu** L ·
-**sınır koşulu** · **uyarım noktası**. Bu yüzden sistem "frekans → desen" değil,
-**"levha + frekans → rezonans modu"** hesaplar.
+The pattern is set by: **material** (E, ρ, ν) · **thickness** h · **edge length** L ·
+**boundary condition** · **excitation point**. So the system computes
+**"plate + frequency → resonant mode"**, not "frequency → pattern".
 
-### 15.2 Kirchhoff–Love ince plaka denklemleri
+### 15.2 Kirchhoff–Love thin-plate equations
 ```
-D      = E·h³ / (12(1−ν²))                    plaka eğilme sertliği
-f(m,n) = λ(m,n)/(2π) · √(D / (ρ·h·L⁴))        modal frekans
+D      = E·h³ / (12(1−ν²))                    plate flexural rigidity
+f(m,n) = λ(m,n)/(2π) · √(D / (ρ·h·L⁴))        modal frequency
 
-λ(m,n) = π²(m² + n²)                          basit mesnetli (analitik)
-λ(m,n) = π²((m±½)² + (n±½)²)                  serbest/ankastre (Ritz yaklaşımı)
+λ(m,n) = π²(m² + n²)                          simply supported (analytical)
+λ(m,n) = π²((m±½)² + (n±½)²)                  free/clamped (Ritz approximation)
 ```
 
-**Ölçekleme yasaları** (testlerle doğrulanmıştır):
-| Değişiklik | Frekans etkisi |
+**Scaling laws** (verified by tests):
+| Change | Effect on frequency |
 |---|---|
-| Kalınlık ×2 | frekans ×2 (f ∝ h) |
-| Kenar ×2 | frekans ÷4 (f ∝ 1/L²) |
-| Çelik → Alüminyum | √(E/ρ) oranında değişir |
-| Serbest → Ankastre | artar (kenar levhayı sertleştirir) |
+| Thickness ×2 | frequency ×2 (f ∝ h) |
+| Edge ×2 | frequency ÷4 (f ∝ 1/L²) |
+| Steel → Aluminum | changes in proportion to √(E/ρ) |
+| Free → Clamped | increases (the edge stiffens the plate) |
 
-### 15.3 Mod süperpozisyonu (Lorentz tepkisi)
-Gerçek levha tek modda değil, rezonansa yakınlıkla ağırlıklanmış **mod toplamında** titreşir:
+### 15.3 Mode superposition (Lorentzian response)
+A real plate vibrates not in a single mode but in a **sum of modes** weighted by proximity to resonance:
 ```
-A(f) = 1 / √[(1 − (f/fᵢ)²)² + (2ζ·f/fᵢ)²]      ζ = 0.006 (tipik metal sönümü)
+A(f) = 1 / √[(1 − (f/fᵢ)²)² + (2ζ·f/fᵢ)²]      ζ = 0.006 (typical metal damping)
 w(x,y) = Σᵢ A(fᵢ) · φᵢ(x,y)
-kum → |w| < eşik  (düğüm çizgileri)
+sand → |w| < threshold  (nodal lines)
 ```
 
-### 15.4 Mod dejenerasyonu
-Kare levhada birden fazla mod **aynı frekansa** düşebilir. Örnek (20 cm çelik, 1 mm, serbest):
+### 15.4 Mode degeneracy
+On a square plate, more than one mode can fall on **the same frequency**. Example (20 cm steel, 1 mm, free):
 ```
 (1,4) → 749.8 Hz     0.5² + 3.5² = 12.5
 (3,3) → 749.8 Hz     2.5² + 2.5² = 12.5
 ```
-İkisi de tam rezonansta uyarılır ve süperpoze olur. **Gerçek Chladni desenlerinin
-karmaşıklığı ve güzelliği büyük ölçüde buradan gelir** — kod bunu üretir.
+Both are excited at exact resonance and superpose. **Much of the complexity and beauty of real
+Chladni patterns comes from this** — the code reproduces it.
 
-### 15.5 Örnek: 20 cm çelik 1 mm levha rezonansları
+### 15.5 Example: resonances of a 20 cm, 1 mm steel plate
 ```
 (1,1)   30 Hz   (1,2)  150 Hz   (2,2)  270 Hz   (1,3)  390 Hz
 (2,3)  510 Hz   (1,4)  750 Hz   (3,3)  750 Hz   (2,4)  870 Hz
 ```
-528 Hz bu levhada (2,3) moduna %70 yakınlıktadır — desen oluşur ama en net değildir.
-963 Hz ise hiçbir rezonansa yakın değildir; **gerçek düzenekte kum belirgin desen oluşturmaz**
-ve uygulama bunu açıkça uyarır.
+On this plate, 528 Hz is at 70% proximity to the (2,3) mode — a pattern forms, but it is not the sharpest.
+963 Hz, on the other hand, is close to no resonance; **on a real rig the sand does not form a clear pattern**,
+and the app warns about this explicitly.
 
-### 15.6 Gerçek görüntü (REAL MEASUREMENT)
+### 15.6 Real image (REAL MEASUREMENT)
 ```
-kamera → kare kırpma → 96×96 gri → Otsu eşiği → kum maskesi
+camera → square crop → 96×96 grayscale → Otsu threshold → sand mask
 ```
-Parmak izi: simetri · radyal simetri · karmaşıklık · yoğunluk · düğüm sayısı · baskın açı.
-Her kayıt levha parametreleriyle birlikte saklanır — **parametresiz bir Chladni kaydı
-yorumlanamaz**.
+Fingerprint: symmetry · radial symmetry · complexity · density · node count · dominant angle.
+Every record is stored together with the plate parameters — **a Chladni record without parameters
+cannot be interpreted**.
 
-### 15.7 Doğruluk sınırı (dürüst beyan)
-Model şunları kapsar: malzeme, kalınlık, boyut, sınır koşulu, mod süperpozisyonu, sönüm.
-Kapsamadıkları: uyarım noktasının konumu, levhanın gerçek tutuş noktaları, malzeme
-homojensizliği, kum tanesi boyutu/kütlesi, hava sürüklenmesi, sıcaklık.
-Bu yüzden simülasyon **SIMULATION** etiketini korur; gerçek ölçüm **REAL MEASUREMENT**'tir.
+### 15.7 Accuracy limits (honest disclosure)
+The model covers: material, thickness, size, boundary condition, mode superposition, damping.
+It does not cover: the position of the excitation point, the plate's actual mounting points, material
+inhomogeneity, sand grain size/mass, air drag, temperature.
+This is why the simulation keeps the **SIMULATION** label; a real measurement is **REAL MEASUREMENT**.
 
 ---
 
-## 16. KEŞİF MOTORU (DISCOVERY AI)
+## 16. DISCOVERY ENGINE (DISCOVERY AI)
 
-### 16.1 Evrimsel arama
+### 16.1 Evolutionary search
 ```
 Gen 0: [432, 528, 639, 741, 852, 963]
-fitness(f) = ölçülen etki (varsa)  |  mathematical_score/40 (yoksa → "exploratory")
-seç: en iyi keep=6
-mutasyon: f · 2^(U(−15,15)/1200)      (±15¢)
-kombinasyon: √(a·b) | a·(b/a)^{½,1½,⅔,3/2} | a+b   → 20–20 000 Hz'e katla
-children=12 → Gen k+1 → tekrar
+fitness(f) = measured effect (if any)  |  mathematical_score/40 (otherwise → "exploratory")
+select: best keep=6
+mutation: f · 2^(U(−15,15)/1200)      (±15¢)
+combination: √(a·b) | a·(b/a)^{½,1½,⅔,3/2} | a+b   → fold into 20–20 000 Hz
+children=12 → Gen k+1 → repeat
 ```
-Fitness ancak **deney verisinden** gelirse "measured"; aksi hâlde sadece matematiksel keşif.
+Fitness counts as "measured" only when it comes **from experiment data**; otherwise it is purely mathematical exploration.
 
-### 16.2 Anomali
-Feature vector `[log2 f, |asal|, dr/9, cent_err/600, prime, math/40]` → z-normalize → Öklid → `> μ + 1.5σ` anomali.
+### 16.2 Anomaly
+Feature vector `[log2 f, |primes|, dr/9, cent_err/600, prime, math/40]` → z-normalize → Euclidean → `> μ + 1.5σ` is an anomaly.
 
-### 16.3 Tarama
-`f_{i+1} = f_i · 2^(step¢/1200)` (50¢ adım) → matematik puanı en yüksek 20.
+### 16.3 Scan
+`f_{i+1} = f_i · 2^(step¢/1200)` (50¢ step) → the top 20 by mathematical score.
 
-### 16.4 Frekans grameri
-`sequence_transitions(protocols, responses)` → geçiş (f_i→f_j) başına ortalama yanıt. "Yanıtı yüksek protokollerde ortak geçişler hangileri?" — `528→639→432` gibi bir protokolün validation'da tutup tutmadığını gösterir.
+### 16.4 Frequency grammar
+`sequence_transitions(protocols, responses)` → mean response per transition (f_i→f_j). "Which transitions do the high-response protocols share?" — shows whether a protocol such as `528→639→432` holds up in validation.
 
-### 16.5 ML yol haritası
-Logistic Regression → Random Forest → Gradient Boosting → Bayesian Hierarchical (kişi bazlı) → Anomaly Detection → Ranking. Hepsi `experimental` sütununu besler, hiçbiri hakem değildir.
+### 16.5 ML roadmap
+Logistic Regression → Random Forest → Gradient Boosting → Bayesian Hierarchical (per person) → Anomaly Detection → Ranking. All of them feed the `experimental` column; none of them is a judge.
 
 ---
 
-## 17. METİN MADENCİLİĞİ (v2 iskeleti — `textmining.py`)
+## 17. TEXT MINING (v2 skeleton — `textmining.py`)
 ```
-explicit_numbers: \b\d{1,6}\b + sayı kelimeleri (en/tr)
-repetition_counts: kelime tekrarları (≥4 harf)
-structure: satır/kelime/satır uzunlukları
-ratio_matches: sayı çiftleri → referans oran
-shuffled_baseline: aynı aralıkta rastgele sayılarla 50 deneme → p_empirical
+explicit_numbers: \b\d{1,6}\b + number words (en/tr)
+repetition_counts: word repetitions (≥4 letters)
+structure: line/word/line lengths
+ratio_matches: number pairs → reference ratio
+shuffled_baseline: 50 trials with random numbers in the same range → p_empirical
 ```
-Kural: **Sayma ≠ çözme.** Baseline'ı geçmeyen eşleşme "kod" değildir.
+Rule: **Counting ≠ decoding.** A match that does not beat the baseline is not a "code".
 
 ---
 
-## 18. UYGULAMA KULLANIM KILAVUZU
+## 18. APP USER GUIDE
 
-### 18.1 Ana (Home) — yukarıdan aşağı
-1. **Frekans kartı:** büyük Hz, bant etiketi (İnfrases/Bas/Orta/Tiz/Ultrases + duyulabilirlik),
-   logaritmik slider (0.1 Hz – 96 kHz), sayı girişi, hazır çipler (174…963).
-2. **▶ Oynat · + Katman ekle · Tümünü sustur** (panik). Dalga biçimi ve genlik (her ikisinde ? açıklaması).
-3. **AURORA DNA** — ekranın üst yarısında, kaydırmadan görünür: Matematik / Tarihsel /
-   Deneysel / Tekrar çubukları + notalar (A4=440 ve 432) + "keşif puanı etki kanıtı değildir" uyarısı.
-4. **Katmanlar:** LIVE katmanı slider'ı takip eder; eklenen katmanlar sabit kalır.
-   Her katman ayrı sessize alınabilir/silinebilir. Toplam frekans yığını altta özetlenir.
-5. **Dalga formu + Spektrum** (gerçek zamanlı AnalyserNode).
-6. **Chladni** (SIMULATION rozeti) + "desen levhaya bağlıdır" notu.
+### 18.1 Home — top to bottom
+1. **Frequency card:** large Hz, band label (Infrasound/Bass/Mid/Treble/Ultrasound + audibility),
+   logarithmic slider (0.1 Hz – 96 kHz), number input, preset chips (174…963).
+2. **▶ Play · + Add layer · Silence all** (panic). Waveform and amplitude (each with a ? explanation).
+3. **AURORA DNA** — in the top half of the screen, visible without scrolling: Math / Historical /
+   Experimental / Replication bars + notes (A4=440 and 432) + the warning "the exploratory score is not evidence of an effect".
+4. **Layers:** the LIVE layer follows the slider; added layers stay fixed.
+   Each layer can be muted/deleted separately. The total frequency stack is summarized at the bottom.
+5. **Waveform + Spectrum** (real-time AnalyserNode).
+6. **Chladni** (SIMULATION badge) + a "the pattern depends on the plate" note.
 
-### 18.2 Analiz
-Sayı teorisi kartı → harmonikler → referans oran cent tablosu → frekans ailesi → corpus eşleşmeleri (rozetli) → keşif puanı (uyarılı) → **Eşleştirme** (başka frekans gir: cent, oktav-cent, rasyonel oran, harmonik, ortak harmonik).
+### 18.2 Analyze
+Number theory card → harmonics → reference ratio cent table → frequency family → corpus matches (with badges) → exploratory score (with warning) → **Matching** (enter another frequency: cents, octave cents, rational ratio, harmonic, shared harmonic).
 
-### 18.3 Kütüphane
-İlk açılışta corpus'tan tohumlanır (popüler + türev). Filtre: origin. Satır → Home'a yükler. Durum seçici: candidate/tested/validated/rejected. Özel frekans ekle.
+### 18.3 Library
+On first launch it is seeded from the corpus (popular + derived). Filter: origin. Row → loads it into Home. Status picker: candidate/tested/validated/rejected. Add a custom frequency.
 
-### 18.4 Sekans
-Şablon çipleri (A–E) → adım tablosu (Hz, dk; 0 = sessizlik) → boşluk, tekrar, dalga → toplam süre, STM parmak izi, geçiş profili (cent) → Kaydet / ▶ oynat (ilerleme çubuğu).
+### 18.4 Sequence
+Template chips (A–E) → step table (Hz, min; 0 = silence) → gap, repetitions, waveform → total duration, STM fingerprint, transition profile (cents) → Save / ▶ play (progress bar).
 
-### 18.5 Deney
-- **Kurulum:** primary outcome; kayıtlı protokollerden koşul seç (+ sessizlik kontrolü otomatik); tekrar; tohum; dışlama kuralı; 7 maddelik önkayıt listesi → **Dondur ve başlat**.
-- **Oturum:** "Koşul B" (Hz: gizli) → Öncesi 6 puan → Dinle → Sonrası 6 puan → not → kaydet. Tüm denemeler bitene kadar.
-- **Sonuçlar:** tablo (n, Ort Δ, %95 GA, Cohen d, p düz.), kanıt derecesi, sıra etkisi ρ, Bonferroni uyarısı → **Körlüğü kaldır** (yalnızca tüm denemeler bitince) → koşul → Hz görünür.
+### 18.5 Experiment
+- **Setup:** primary outcome; pick conditions from saved protocols (+ silence control added automatically); repetitions; seed; exclusion rule; 7-item preregistration checklist → **Freeze & start**.
+- **Session:** "Condition B" (Hz: hidden) → 6 Before ratings → Listen → 6 After ratings → note → save. Repeated until all trials are done.
+- **Results:** table (n, Mean Δ, 95% CI, Cohen d, adj. p), evidence grade, order effect ρ, Bonferroni warning → **Unblind** (only once all trials are done) → condition → Hz becomes visible.
 
-### 18.6 Günlük
-Bugün: ruh hâli, enerji (0–10) + 6 sayılabilir olay + dinlenen protokol → kaydet. Grafik (metrik seç; protokol günleri sarı). Maruziyet → ertesi gün olay korelasyonu (ρ) + "nedensellik değil" uyarısı.
+### 18.6 Journal
+Today: mood, energy (0–10) + 6 countable events + protocol listened to → save. Chart (choose a metric; protocol days in yellow). Exposure → next-day event correlation (ρ) + "not causation" warning.
 
 ### 18.7 Lab
-- **Chladni:** Hz gir → sol simülasyon (levha parametrelerinden hesaplanır), sağ fotoğraf
-  (kamera/galeri) → gerçek parmak izi, simülasyona benzerlik %, aynı-Hz tekrar benzerliği.
-  **Levha paneli:** malzeme · kenar koşulu · boyut · kalınlık → mod (m,n), en yakın rezonans,
-  rezonansa yakınlık %, bu levhanın rezonans listesi (dokununca o frekansa gider).
-  Rezonanstan uzaksa uyarı: "gerçek düzenekte kum belirgin desen oluşturmayabilir".
-- **Rezonans Haritası:** alt/üst/adım → tara → complexity(f) çizgisi + gerçek ölçüm noktaları.
-- **Keşif:** başlangıç popülasyonu, nesil → evrimsel arama → çipler (anomali vurgulu) → dokun → kütüphaneye "discovery/candidate". Tarama tablosu.
+- **Chladni:** enter Hz → simulation on the left (computed from the plate parameters), photo on the right
+  (camera/gallery) → real fingerprint, % similarity to the simulation, same-Hz repeat similarity.
+  **Plate panel:** material · edge condition · size · thickness → mode (m,n), nearest resonance,
+  % proximity to resonance, this plate's resonance list (tap to jump to that frequency).
+  If far from resonance, a warning: "real sand may not form a clear pattern".
+- **Resonance Map:** low/high/step → scan → complexity(f) line + real measurement points.
+- **Discovery:** initial population, generations → evolutionary search → chips (anomalies highlighted) → tap → added to the library as "discovery/candidate". Scan table.
 
-### 18.8 Dil
-Sağ üst "Dil: TR/EN" — tüm metinler `src/i18n/tr.json` / `en.json`.
+### 18.8 Language
+Top right "Language: TR/EN" — all copy lives in `src/i18n/tr.json` / `en.json`.
 
 ---
 
-## 19. SCRIPT SİSTEMİ
+## 19. SCRIPT SYSTEM
 
-### 19.1 Kurulum
+### 19.1 Setup
 ```bash
 bash scripts/setup.sh          # engine venv + pip install -e ".[dev,image]"; app npm install
 ```
 
-### 19.2 CLI referansı (`cd engine && source .venv/bin/activate`)
-| Komut | Ne yapar |
+### 19.2 CLI reference (`cd engine && source .venv/bin/activate`)
+| Command | What it does |
 |---|---|
-| `aurora analyze 528` | sayı teorisi, notalar, harmonikler, referans oran cent'leri, corpus puanı, aile |
-| `aurora compare 432 528 639 741` | keşif puanına göre sıralama |
-| `aurora match 648 432` | 4 eşleştirme tekniği raporu |
-| `aurora match-sequence --a 432 528 639 --b 864 1056 1278` | DTW + geçiş profili |
-| `aurora tone 528 --seconds 20 --waveform sine --output out/528.wav` | WAV üret |
-| `aurora sequence 432 528 639 --minutes 5 8 13 --output out/seq.wav` | protokol WAV + JSON |
-| `aurora protocols 432 528 639 --minutes 5 8 13 --seed 0` | A–E karşılaştırma seti |
-| `aurora analyze-audio out/528.wav` | FFT tepeleri + özellik vektörü |
-| `aurora corpus [summary\|structure\|candidates\|numbers] --base 432` | veri seti, ortak yapı, türev adaylar |
-| `aurora chladni 528 --output out/chl528.png` | simülasyon + parmak izi (+PNG) |
-| `aurora pattern foto.jpg --frequency 528 --compare-sim` | gerçek görüntü parmak izi |
+| `aurora analyze 528` | number theory, notes, harmonics, reference ratio cents, corpus score, family |
+| `aurora compare 432 528 639 741` | ranking by exploratory score |
+| `aurora match 648 432` | report from 4 matching techniques |
+| `aurora match-sequence --a 432 528 639 --b 864 1056 1278` | DTW + transition profile |
+| `aurora tone 528 --seconds 20 --waveform sine --output out/528.wav` | generate a WAV |
+| `aurora sequence 432 528 639 --minutes 5 8 13 --output out/seq.wav` | protocol WAV + JSON |
+| `aurora protocols 432 528 639 --minutes 5 8 13 --seed 0` | A–E comparison set |
+| `aurora analyze-audio out/528.wav` | FFT peaks + feature vector |
+| `aurora corpus [summary\|structure\|candidates\|numbers] --base 432` | dataset, shared structure, derived candidates |
+| `aurora chladni 528 --output out/chl528.png` | simulation + fingerprint (+PNG) |
+| `aurora pattern foto.jpg --frequency 528 --compare-sim` | real-image fingerprint |
 | `aurora resonance-map --lo 100 --hi 1000 --step 10` | complexity(f) |
-| `aurora make-study --config configs/example_experiment.json --repetitions 3 --seed 42 --freeze --output out/trials.csv` | randomize + kör trial CSV + önkayıt |
-| `aurora simulate-trials out/trials.csv` | DEMO sahte null veri |
-| `aurora stats out/trials.csv --outcome calm --control D` | Δ, CI, d, p, düzeltme, sıra etkisi |
-| `aurora evolve 432 528 639 --generations 3` | evrimsel adaylar |
-| `aurora anomalies 100 200 300 400 7919.5` | anomali |
-| `aurora scan --lo 100 --hi 1000 --step-cents 50 --top 20` | tarama |
-| `aurora power --conditions 4 --effect 0.8` | güç analizi: gereken n, MDE, güç tablosu |
-| `aurora mine metin.txt` | sayı madenciliği + shuffled baseline |
+| `aurora make-study --config configs/example_experiment.json --repetitions 3 --seed 42 --freeze --output out/trials.csv` | randomized + blinded trial CSV + preregistration |
+| `aurora simulate-trials out/trials.csv` | DEMO fake null data |
+| `aurora stats out/trials.csv --outcome calm --control D` | Δ, CI, d, p, correction, order effect |
+| `aurora evolve 432 528 639 --generations 3` | evolutionary candidates |
+| `aurora anomalies 100 200 300 400 7919.5` | anomalies |
+| `aurora scan --lo 100 --hi 1000 --step-cents 50 --top 20` | scan |
+| `aurora power --conditions 4 --effect 0.8` | power analysis: required n, MDE, power table |
+| `aurora mine metin.txt` | number mining + shuffled baseline |
 
-### 19.3 Otomasyon akışları
-**Pilot çalışma (`scripts/pilot.sh [stage1|stage2|audio|power]`):**
+### 19.3 Automation flows
+**Pilot study (`scripts/pilot.sh [stage1|stage2|audio|power]`):**
 ```
-power        → güç analizi tabloları (tasarım kararını verir)
-audio        → 432/528 Hz 10 dk WAV + protokol JSON
-stage1       → tarama: 3 koşul × 10 tekrar = 30 kör deneme (MDE d≈1.4)
-  [insan oturumları → CSV doldur → aurora stats … --control D]
-stage2       → doğrulama: kazanan koşul vs sessizlik, 2 × 26 = 52 deneme (d=0.8'de %80 güç)
-  başarı ölçütü: p<0.05 ∧ |d|≥0.5 ∧ %95 GA ∌ 0  →  'validated'
+power        → power analysis tables (drive the design decision)
+audio        → 432/528 Hz 10 min WAV + protocol JSON
+stage1       → screening: 3 conditions × 10 repetitions = 30 blinded trials (MDE d≈1.4)
+  [human sessions → fill in CSV → aurora stats … --control D]
+stage2       → confirmation: winning condition vs silence, 2 × 26 = 52 trials (80% power at d=0.8)
+  success criterion: p<0.05 ∧ |d|≥0.5 ∧ 95% CI ∌ 0  →  'validated'
 ```
 
-**Motor eşdeğerliği (`scripts/parity.sh`):**
+**Engine parity (`scripts/parity.sh`):**
 ```
-Python referans (19 değer) ↔ TypeScript referans → birebir karşılaştırma
+Python reference (19 values) ↔ TypeScript reference → exact comparison
 ```
-**Chladni taraması:**
+**Chladni sweep:**
 ```
 for f in 20..2000: chladni f → PNG + fingerprint → resonance-map → CSV
 ```
-**Keşif döngüsü:**
+**Discovery loop:**
 ```
-corpus candidates → compare → evolve → anomalies → seç 20 → make-study → stats → fitness → evolve (measured)
+corpus candidates → compare → evolve → anomalies → pick 20 → make-study → stats → fitness → evolve (measured)
 ```
 
-### 19.4 Uygulama
+### 19.4 App
 ```bash
-cd app && npm run dev            # tarayıcıda
+cd app && npm run dev            # in the browser
 npm test                         # vitest (core)
 npm run build && npx cap sync    # iOS/Android
 npx cap open ios | android
@@ -789,43 +789,44 @@ npx cap open ios | android
 
 ---
 
-## 20. TEST VE DOĞRULAMA
-- `engine/tests/` — 25 test: sayı teorisi, oktav/cent, türev, oran eşleme, ses güvenlik sınırı, FFT doğrulama (528 → 528±1), stimulus süresi, parmak izi determinizmi, randomizasyon/körleme, önkayıt, null-veri istatistiği, evrim aralık kontrolü, eşleştirme (3:2, harmonik, DTW, transpozisyon), madencilik, güç motoru monotonluğu, **uçtan uca hat testi** (`test_pipeline.py`: enjekte edilen gerçek etki 'discovery' çıkar, sahte etki 'null' elenir, yetersiz güç işaretlenir, körleme sızdırmaz, randomizasyon sırayı dengeler).
-- `app/src/test/` — 19 vitest: math, matching, sequence, stats, chladni, discovery, power (432 → 2⁴·3³; 648/432 → 3:2; DTW 0; n=5 tasarımı 'yetersiz güç' işaretlenir).
-- `scripts/parity.sh` — Python ↔ TypeScript 19 referans değer birebir eşdeğer.
-- Manuel: Deney ekranında Hz'in unblind öncesi görünmediği; her metnin i18n'den geldiği (`grep -r "\"[A-ZÇĞİÖŞÜ][a-z]" src/screens` boş).
+## 20. TESTING AND VALIDATION
+- `engine/tests/` — 25 tests: number theory, octave/cents, derivation, ratio matching, audio safety limit, FFT verification (528 → 528±1), stimulus duration, fingerprint determinism, randomization/blinding, preregistration, null-data statistics, evolution range check, matching (3:2, harmonic, DTW, transposition), mining, power-engine monotonicity, **end-to-end pipeline test** (`test_pipeline.py`: an injected real effect comes out as 'discovery', a spurious effect is rejected as 'null', insufficient power is flagged, blinding does not leak, randomization counterbalances order).
+- `app/src/test/` — 19 vitest tests: math, matching, sequence, stats, chladni, discovery, power (432 → 2⁴·3³; 648/432 → 3:2; DTW 0; an n=5 design is flagged as 'underpowered').
+- `scripts/parity.sh` — Python ↔ TypeScript: 19 reference values exactly equivalent.
+- Manual: the Hz is not visible on the Experiment screen before unblinding; every piece of copy comes from i18n (`grep -r "\"[A-ZÇĞİÖŞÜ][a-z]" src/screens` returns nothing).
 
-## 21. GÜVENLİK
-Genlik kilidi (0.2) hem Python hem Web Audio'da; kulaklık uyarısı; 20–20 kHz; uzun süreli yüksek SPL yok; tıbbi tedavi/teşhis iddiası yok; veriler cihazda (IndexedDB), bulut yok.
+## 21. SAFETY
+Amplitude lock (0.2) in both Python and Web Audio; headphone warning; 20–20 kHz; no prolonged high SPL; no medical treatment/diagnosis claims; data stays on the device (IndexedDB), no cloud.
 
-## 22. YOL HARİTASI
-| Faz | İçerik | Durum |
+## 22. ROADMAP
+| Phase | Content | Status |
 |---|---|---|
-| 0 | Dokümanlar, motor (11 modül + CLI + 19 test), uygulama (7 ekran, i18n), scriptler | ✓ |
-| 1 | Güç motoru, iki aşamalı pilot (S1 tarama 3×10, S2 doğrulama 2×26), platformlar (iOS+Android), ikon/splash, gizlilik, eşdeğerlik doğrulaması | ✓ |
-| 1b | Pilot oturumlarının yürütülmesi (insan verisi), 30 gün günlük, Chladni düzeneği fotoğrafları | — |
-| 2 | Ancient Text Engine (PDF/OCR), Bayesian hierarchical, HRV import, desen kümeleme, oktav-desen testi | — |
-| 3 | Çok katılımcılı platform, Discovery/Validation otomasyonu, replikasyon kaydı, store yayını (`/deploy`, org.auroraproject.app) | — |
+| 0 | Docs, engine (11 modules + CLI + 19 tests), app (7 screens, i18n), scripts | ✓ |
+| 1 | Power engine, two-stage pilot (S1 screening 3×10, S2 confirmation 2×26), platforms (iOS+Android), icon/splash, privacy, parity verification | ✓ |
+| 1b | Running the pilot sessions (human data), 30-day journal, Chladni rig photos | — |
+| 2 | Ancient Text Engine (PDF/OCR), Bayesian hierarchical, HRV import, pattern clustering, octave-pattern test | — |
+| 3 | Multi-participant platform, Discovery/Validation automation, replication registry, store release (`/deploy`, org.auroraproject.app) | — |
 
-## 22.5 TERİM AÇIKLAMA SİSTEMİ (uygulama içi)
+## 22.5 TERM EXPLANATION SYSTEM (in-app)
 
-Uygulamada her teknik terimin yanında bir **(?)** simgesi vardır; dokununca sade bir
-açıklama açılır. 38 terim iki dilde tanımlıdır (`i18n → glossary`):
+In the app, every technical term has a **(?)** icon next to it; tapping it opens a plain-language
+explanation. 38 terms are defined in both languages (`i18n → glossary`):
 
-| Grup | Terimler |
+| Group | Terms |
 |---|---|
-| Ses | genlik, frekans, dalga biçimi, harmonik, oktav, oktav sınıfı, spektrum, FFT, katman |
-| Aralık | infrases, ultrases, Nyquist |
-| Müzik/matematik | cent, oran, dijital kök, asal |
-| Chladni | chladni, düğüm, rezonans, mod, **levha etkisi**, simetri, karmaşıklık |
-| Deney | körleme, önkayıt, birincil ölçüt, randomizasyon, kontrol |
-| İstatistik | Cohen d, p değeri, güven aralığı, Bonferroni, güç, MDE |
-| Kanıt | kanıt seviyesi, keşif puanı, simülasyon, DTW |
+| Sound | amplitude, frequency, waveform, harmonic, octave, octave class, spectrum, FFT, layer |
+| Range | infrasound, ultrasound, Nyquist |
+| Music/math | cent, ratio, digital root, prime |
+| Chladni | chladni, node, resonance, mode, **plate effect**, symmetry, complexity |
+| Experiment | blinding, preregistration, primary outcome, randomization, control |
+| Statistics | Cohen d, p-value, confidence interval, Bonferroni, power, MDE |
+| Evidence | evidence level, exploratory score, simulation, DTW |
 
-Örnek (genlik): *"Sesin gücü — ne kadar yüksek çaldığı. 0 = sessiz, 0.2 = güvenli üst
-sınır. Frekansı (perdeyi) değiştirmez, sadece şiddetini."*
+Example (amplitude): *"Sesin gücü — ne kadar yüksek çaldığı. 0 = sessiz, 0.2 = güvenli üst
+sınır. Frekansı (perdeyi) değiştirmez, sadece şiddetini."* (en: *"How loud the sound is. 0 = silent,
+0.2 = safe maximum. It does not change the pitch, only the intensity."*)
 
 ---
 
-## 23. SÖZLÜK
-**Cent** 1/100 yarım ses · **Oktav sınıfı** 2ᵏ ile [1,2)'ye indirgenmiş değer · **Stimulus** frekans+süre+sıra+tekrar+dalga+genlik paketi · **Önkayıt** veri öncesi dondurulmuş analiz planı · **Körleme** katılımcının koşulu bilmemesi · **Bonferroni** p·k düzeltmesi · **Cohen d** standardize etki büyüklüğü · **DTW** dizi hizalama uzaklığı · **Chladni** titreşen levhada kum düğüm deseni · **Discovery/Validation** keşif ve doğrulama veri setleri · **Evidence level** direct/derived/interpretive/speculative.
+## 23. GLOSSARY
+**Cent** 1/100 of a semitone · **Octave class** value reduced to [1,2) by 2ᵏ · **Stimulus** frequency+duration+order+repetition+waveform+amplitude bundle · **Preregistration** analysis plan frozen before data collection · **Blinding** the participant does not know the condition · **Bonferroni** p·k correction · **Cohen d** standardized effect size · **DTW** sequence-alignment distance · **Chladni** sand nodal pattern on a vibrating plate · **Discovery/Validation** discovery and confirmation datasets · **Evidence level** direct/derived/interpretive/speculative.

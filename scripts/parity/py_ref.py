@@ -1,4 +1,4 @@
-"""Python referans değerleri — TS motoruyla eşdeğerlik doğrulaması için."""
+"""Python reference values — for verifying parity with the TS engine."""
 import json
 
 from aurora import chladni, sequence

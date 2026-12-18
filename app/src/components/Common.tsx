@@ -48,7 +48,7 @@ export const Rating = ({ label, value, onChange }: { label: string; value: numbe
   </div>
 );
 
-/** Terim açıklaması — yanındaki (?) simgesine dokununca sade bir açıklama açar. */
+/** Term explanation — tapping the (?) icon next to it opens a plain-language explanation. */
 export const Info = ({ term }: { term: string }) => {
   const { t } = useTranslation();
   const [open, setOpen] = useState(false);
@@ -64,7 +64,7 @@ export const Info = ({ term }: { term: string }) => {
   );
 };
 
-/** Başlık + bilgi simgesi. */
+/** Heading + info icon. */
 export const LabelInfo = ({ text, term }: { text: string; term: string }) => (
   <span className="label-info">
     {text}
@@ -72,7 +72,7 @@ export const LabelInfo = ({ text, term }: { text: string; term: string }) => (
   </span>
 );
 
-/** Bilgi kutusu — bir kavramı kalıcı olarak açıklar (uyarı değil, öğretici). */
+/** Info box — explains a concept persistently (instructional, not a warning). */
 export const Note = ({ children }: { children: React.ReactNode }) => (
   <div className="note">{children}</div>
 );

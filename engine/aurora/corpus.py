@@ -1,4 +1,4 @@
-"""Corpus — antik kaynak, sayı ve oran veri seti (provenance + kanıt seviyesi)."""
+"""Corpus — dataset of ancient sources, numbers and ratios (provenance + evidence level)."""
 from __future__ import annotations
 
 import json
@@ -38,7 +38,7 @@ class Corpus:
         return sorted({n["value"] for n in self.numbers if order.index(n["evidence_level"]) <= lim})
 
     def common_structure(self, tolerance_cents: float = 8.0) -> dict:
-        """Uygarlıklar arası ortak sayılar ve referans oranlara uyan çiftler."""
+        """Numbers shared across civilizations, and pairs that match the reference ratios."""
         per_civ = {c: {n["value"] for n in self.by_civilization(c)} for c in self.civilizations()}
         shared = {}
         for v in sorted(set().union(*per_civ.values())):
@@ -50,7 +50,7 @@ class Corpus:
                 "note": "Shared occurrence is descriptive; it is not evidence of a hidden frequency code."}
 
     def candidates(self, base_hz: float = 432.0, lo: float = 100.0, hi: float = 1000.0) -> list[dict]:
-        """Sayıları ve oranları frekans adaylarına dönüştürür — hepsi 'derived'/'candidate' etiketli."""
+        """Converts numbers and ratios into frequency candidates — all labeled 'derived'/'candidate'."""
         out: list[dict] = []
         for n in self.numbers:
             v = n["value"]

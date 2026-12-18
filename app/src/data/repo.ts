@@ -1,4 +1,4 @@
-/** Repository — IndexedDB (fallback: bellek). Tüm store'lar docs/DATA_MODEL.md ile aynı adlarda. */
+/** Repository — IndexedDB (fallback: in-memory). All stores use the same names as docs/DATA_MODEL.md. */
 import type { Candidate, JournalEntry, PatternRecord, Stimulus, Study, Trial } from "./types";
 
 const DB_NAME = "aurora";

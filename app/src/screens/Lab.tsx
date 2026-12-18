@@ -47,7 +47,7 @@ const ChladniLab = ({ hz: initial }: { hz: number }) => {
   const file = useRef<HTMLInputElement>(null);
   useEffect(() => { void patterns.all().then((p) => setSaved(p.sort((a, b) => b.createdAt - a.createdAt))); }, []);
 
-  // Desen levha parametrelerinden hesaplanır — frekans tek başına yeterli değildir.
+  // The pattern is computed from the plate parameters — frequency alone is not enough.
   const simMask = useMemo(() => simulatePlate(hz, plate, SIZE), [hz, plate]);
   const simFp = useMemo(() => fingerprint(simMask, SIZE), [simMask]);
   const mode = useMemo(() => dominantMode(hz, plate), [hz, plate]);
@@ -97,7 +97,7 @@ const ChladniLab = ({ hz: initial }: { hz: number }) => {
       {within !== null && <KV k={t("lab.withinFreq")} v={`${Math.round(within * 100)}%`} />}
       <Warn k="warnings.simulation" />
     </div>
-    {/* Levha parametreleri — desen BUNLARDAN hesaplanır, frekanstan değil */}
+    {/* Plate parameters — the pattern is computed FROM THESE, not from the frequency */}
     <div className="card">
       <h3><LabelInfo text={t("lab.plate")} term="plateEffect" /></h3>
       <Note>{t("lab.plateWarning")}</Note>

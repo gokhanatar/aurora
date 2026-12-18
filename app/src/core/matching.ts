@@ -1,18 +1,18 @@
-/** Frekans eşleştirme teknikleri — engine/aurora/matching.py ile aynı mantık. */
+/** Frequency matching techniques — same logic as engine/aurora/matching.py. */
 import { REFERENCE_RATIOS, cents, octaveReduce } from "./math";
 
 export interface CentMatch { cents: number; match: boolean; octaveEquivalent: boolean }
 export interface RationalMatch { ratio: string; value: number; errorCents: number; match: boolean; referenceLabel: string | null; complexity: number }
 export interface HarmonicMatch { direct: { kind: "f1_of_f2" | "f2_of_f1"; k: number } | null; common: { p: number; q: number; commonHz: number; errorCents: number } | null; match: boolean }
 
-/** 1–2. Cent uzaklığı; oktav eşdeğerliği ile çevrimsel mesafe */
+/** 1–2. Cent distance; circular distance under octave equivalence */
 export const centMatch = (f1: number, f2: number, tol = 8, octaveEquivalent = false): CentMatch => {
   let c = octaveEquivalent ? cents(octaveReduce(f1), octaveReduce(f2)) : cents(f1, f2);
   if (octaveEquivalent) c = Math.min(c, 1200 - c);
   return { cents: c, match: c <= tol, octaveEquivalent };
 };
 
-/** Sürekli kesir ile payda sınırlı en iyi rasyonel yaklaşım (Fraction.limit_denominator eşdeğeri). */
+/** Best rational approximation with a bounded denominator, via continued fractions (equivalent to Fraction.limit_denominator). */
 export const limitDenominator = (x: number, maxDen = 16): [number, number] => {
   let best: [number, number] = [Math.round(x), 1];
   let bestErr = Math.abs(x - best[0]);
@@ -30,7 +30,7 @@ export const limitDenominator = (x: number, maxDen = 16): [number, number] => {
 
 const gcd = (a: number, b: number): number => (b === 0 ? a : gcd(b, a % b));
 
-/** 3. Rasyonel oran eşleştirme */
+/** 3. Rational ratio matching */
 export const rationalMatch = (f1: number, f2: number, maxDen = 16, tol = 8): RationalMatch => {
   const x = f1 / f2;
   const [n, d] = limitDenominator(x, maxDen);
@@ -40,7 +40,7 @@ export const rationalMatch = (f1: number, f2: number, maxDen = 16, tol = 8): Rat
   return { ratio: `${n}:${d}`, value: n / d, errorCents: err, match: err <= tol, referenceLabel: label, complexity: n + d };
 };
 
-/** 4. Harmonik eşleştirme: f1 ≈ k·f2 / ortak harmonik p·f1 ≈ q·f2 */
+/** 4. Harmonic matching: f1 ≈ k·f2 / shared harmonic p·f1 ≈ q·f2 */
 export const harmonicMatch = (f1: number, f2: number, maxH = 16, tol = 8): HarmonicMatch => {
   let direct: HarmonicMatch["direct"] = null;
   for (let k = 1; k <= maxH && !direct; k++) {
@@ -56,14 +56,14 @@ export const harmonicMatch = (f1: number, f2: number, maxH = 16, tol = 8): Harmo
   return { direct, common, match: Boolean(direct || common) };
 };
 
-/** 5. Spektral tepe ↔ hedef eşleştirme */
+/** 5. Spectral peak ↔ target matching */
 export const spectralMatch = (peaks: Array<[number, number]>, targets: number[], tol = 15) =>
   targets.map((t) => {
     const cand = peaks.filter(([p]) => p > 0).map(([p, m]) => ({ c: cents(p, t), p, m })).sort((a, b) => a.c - b.c)[0];
     return cand ? { target: t, peakHz: cand.p, magnitude: cand.m, errorCents: cand.c, match: cand.c <= tol } : { target: t, match: false };
   });
 
-/** 6. DTW — iki frekans dizisi arasında hizalanmış cent uzaklığı (uzunluk normalize) */
+/** 6. DTW — aligned cent distance between two frequency sequences (length-normalized) */
 export const dtwDistance = (a: number[], b: number[], metric: "cents" | "abs" = "cents"): number => {
   if (!a.length || !b.length) return Infinity;
   const d = (x: number, y: number) => {
@@ -79,7 +79,7 @@ export const dtwDistance = (a: number[], b: number[], metric: "cents" | "abs" = 
   return D[a.length][b.length] / (a.length + b.length);
 };
 
-/** Sekans 'grameri': ardışık geçişlerin işaretli cent değerleri */
+/** Sequence 'grammar': signed cent values of consecutive transitions */
 export const intervalProfile = (seq: number[]): number[] =>
   seq.slice(1).map((b, i) => (seq[i] > 0 && b > 0 ? 1200 * Math.log2(b / seq[i]) : 0));
 
@@ -91,7 +91,7 @@ export const sequenceMatch = (a: number[], b: number[], tol = 50) => {
   return { dtwCents: dtw, intervalProfileDistance: prof, match: dtw <= tol, transpositionInvariantMatch: prof <= tol };
 };
 
-/** 7. Parmak izi benzerliği (0–1) — enerji benzerliği DEĞİL, geometrik benzerlik */
+/** 7. Fingerprint similarity (0–1) — geometric similarity, NOT energy similarity */
 export const vectorSimilarity = (va: number[], vb: number[]): number => {
   const dist = Math.sqrt(va.reduce((s, x, i) => s + (x - vb[i]) ** 2, 0));
   return Math.max(0, 1 - dist / Math.sqrt(va.length));

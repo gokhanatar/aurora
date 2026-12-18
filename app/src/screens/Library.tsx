@@ -30,7 +30,7 @@ export const Library = ({ onPick }: { onPick: (hz: number) => void }) => {
   );
 };
 
-/** Frekans adayları — corpus türevleri, popüler iddialar, kullanıcı ve keşif adayları. */
+/** Frequency candidates — corpus derivatives, popular claims, user and discovery candidates. */
 const Candidates = ({ onPick }: { onPick: (hz: number) => void }) => {
   const { t } = useTranslation();
   const [items, setItems] = useState<Candidate[]>([]);
@@ -101,14 +101,14 @@ const Candidates = ({ onPick }: { onPick: (hz: number) => void }) => {
   );
 };
 
-/** Corpus tarayıcısı — hangi sayı hangi kaynaktan, hangi kanıt seviyesiyle geldi. */
+/** Corpus browser — which number came from which source, at which evidence level. */
 const CorpusBrowser = ({ onPick }: { onPick: (hz: number) => void }) => {
   const { t } = useTranslation();
   const [civ, setCiv] = useState<string>(CIVILIZATIONS[0] ?? "greek");
   const summary = useMemo(() => summarizeCivilization(civ), [civ]);
   const counters = useMemo(() => counterexamplesFor(civ), [civ]);
 
-  /** Sayıyı duyulabilir aralığa oktav kaydırarak frekansa çevirir — her zaman 'türev'. */
+  /** Converts a number into a frequency by octave-shifting it into the audible range — always 'derived'. */
   const toFrequency = (value: number) => {
     let f = value;
     while (f < 100) f *= 2;

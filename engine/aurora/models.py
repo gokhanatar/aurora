@@ -1,4 +1,4 @@
-"""Veri modelleri. Hiçbir alan 'şifa' veya 'enerji' iddiası taşımaz."""
+"""Data models. No field carries a 'healing' or 'energy' claim."""
 from __future__ import annotations
 
 from dataclasses import dataclass, field
@@ -36,7 +36,7 @@ class FrequencyAnalysis:
 
 @dataclass(frozen=True)
 class Step:
-    hz: float          # 0 = sessizlik
+    hz: float          # 0 = silence
     duration_s: float
 
 
@@ -60,7 +60,7 @@ class Stimulus:
 class Condition:
     condition_id: str
     label: str
-    stimulus: Stimulus | None      # None = sessizlik kontrolü
+    stimulus: Stimulus | None      # None = silence control
     kind: str = "stimulus"         # stimulus | silence_control | random_control | music_control
 
 

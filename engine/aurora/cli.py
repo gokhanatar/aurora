@@ -83,7 +83,7 @@ def cmd_chladni(a):
             Image.fromarray((mask * 255).astype("uint8")).save(a.output)
             print("Wrote", a.output)
         except ImportError:
-            print("pillow yok — PNG yazılamadı (pip install pillow)", file=sys.stderr)
+            print("pillow not installed — PNG not written (pip install pillow)", file=sys.stderr)
 
 
 def cmd_pattern(a):
@@ -122,7 +122,7 @@ def cmd_stats(a):
 
 
 def cmd_simulate_trials(a):
-    """Demo: sahte veri üretir (null etki). Gerçek analiz için kullanılmaz."""
+    """Demo: generates fake data (null effect). Not to be used for real analysis."""
     import random
     rng = random.Random(a.seed)
     trials = experiment.read_trials_csv(a.csv)

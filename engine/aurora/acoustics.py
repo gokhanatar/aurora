@@ -1,4 +1,4 @@
-"""Ses üretimi ve spektral analiz (numpy/scipy)."""
+"""Sound generation and spectral analysis (numpy/scipy)."""
 from __future__ import annotations
 
 from pathlib import Path
@@ -9,7 +9,7 @@ from scipy.signal import find_peaks
 
 from .models import Stimulus
 
-MAX_AMPLITUDE = 0.2   # güvenlik sınırı
+MAX_AMPLITUDE = 0.2   # safety limit
 
 
 def _envelope(n: int, sr: int, attack_s: float = 0.02, release_s: float = 0.08) -> np.ndarray:
@@ -29,7 +29,7 @@ def _clamp_amp(amplitude: float) -> float:
 
 
 def waveform(kind: str, phase: np.ndarray) -> np.ndarray:
-    """phase: 2π f t. Desteklenen: sine, triangle, square, saw."""
+    """phase: 2π f t. Supported: sine, triangle, square, saw."""
     if kind == "sine":
         return np.sin(phase)
     x = (phase / (2 * np.pi)) % 1.0
@@ -73,7 +73,7 @@ def harmonic_tone(freq_hz: float, duration_s: float, harmonic_amps: list[float],
 
 def binaural(carrier_hz: float, beat_hz: float, duration_s: float, sr: int = 48000,
              amplitude: float = 0.15) -> np.ndarray:
-    """İki kanal: sol carrier, sağ carrier+beat. Shape (n, 2)."""
+    """Two channels: left carrier, right carrier+beat. Shape (n, 2)."""
     left = tone(carrier_hz, duration_s, sr, amplitude)
     right = tone(carrier_hz + beat_hz, duration_s, sr, amplitude)
     return np.stack([left, right], axis=1)
@@ -155,7 +155,7 @@ def dominant_frequencies(samples: np.ndarray, sr: int = 48000, count: int = 10,
 
 
 def audio_features(samples: np.ndarray, sr: int = 48000) -> dict[str, float]:
-    """ML için özellik vektörü: F0, harmonik oranları, spektral centroid/bandwidth, RMS, crest."""
+    """Feature vector for ML: F0, harmonic ratios, spectral centroid/bandwidth, RMS, crest."""
     x = np.asarray(samples, dtype=np.float64)
     if x.ndim == 2:
         x = x.mean(axis=1)

@@ -1,18 +1,18 @@
 # ARCHITECTURE — AURORA
 
-- **App adı:** AURORA — Frequency Discovery
+- **App name:** AURORA — Frequency Discovery
 - **Bundle ID:** org.auroraproject.app
-- **Stack:** Capacitor 6 + React 18 + Vite 5 + TypeScript; react-i18next; Web Audio API; Canvas 2D; Dexie yok → basit IndexedDB repo (`app/src/data/repo.ts`)
-- **Motor:** Python 3.11+ paketi `engine/aurora` (numpy, scipy; opsiyonel pillow, scikit-learn)
-- **Auth / Ödeme:** yok (v1)
+- **Stack:** Capacitor 6 + React 18 + Vite 5 + TypeScript; react-i18next; Web Audio API; Canvas 2D; no Dexie → a simple IndexedDB repo (`app/src/data/repo.ts`)
+- **Engine:** Python 3.11+ package `engine/aurora` (numpy, scipy; optional pillow, scikit-learn)
+- **Auth / Payments:** none (v1)
 - **i18n:** `app/src/i18n/{tr,en}.json` — primary tr
 
-## Dizin
+## Directory layout
 ```
 .
 ├── ARCHITECTURE.md
 ├── docs/            DESIGN, PLAN, DATA_MODEL, EXPERIMENT_PROTOCOL, CORPUS
-├── engine/          Python araştırma motoru
+├── engine/          Python research engine
 │   ├── aurora/      models, math_analysis, acoustics, scoring, sequence,
 │   │                experiment, stats, chladni, discovery, corpus, cli
 │   ├── data/corpus.json
@@ -29,7 +29,7 @@
 └── scripts/         setup.sh, engine-demo.sh, build-app.sh
 ```
 
-## Veri akışı
+## Data flow
 ```
 corpus.json ─► candidates ─► analyze (math/ratio/harmonic) ─► score
                                  │
@@ -40,10 +40,10 @@ camera ─► pattern fingerprint (REAL) ─► pattern db ─► similarity    
                                                              discovery (evolution/anomaly) ─► new candidates
 ```
 
-## Komutlar
+## Commands
 ```
 bash scripts/setup.sh          # python venv + npm install
-bash scripts/engine-demo.sh    # motor demo (analyze/compare/tone/sequence/chladni/stats)
+bash scripts/engine-demo.sh    # engine demo (analyze/compare/tone/sequence/chladni/stats)
 cd engine && pytest
 cd app && npm run dev | npm test | npm run build && npx cap sync
 ```

@@ -1,11 +1,11 @@
-/** Veri aktarımı — tüm kayıtları tek dosyaya çıkarma ve geri yükleme.
+/** Data transfer — exporting all records to a single file and restoring them.
  *
- * Amaç: kullanıcı kendi verisini yedekleyebilsin, başkasına gönderebilsin ve
- * başkasından gelen veriyi kendi cihazına alabilsin.
+ * Goal: users can back up their own data, send it to someone else, and
+ * import data received from someone else onto their own device.
  *
- * Dosya biçimi: düz JSON (`.aurora.json`). Okunabilir ve elle incelenebilir olması
- * kasıtlıdır — kimse kendi verisinin içinde ne olduğunu merak etmek zorunda kalmasın.
- * İçe aktarma her zaman BİRLEŞTİRİR (merge), asla sessizce silmez.
+ * File format: plain JSON (`.aurora.json`). Being readable and hand-inspectable is
+ * deliberate — nobody should have to wonder what is inside their own data.
+ * Import always MERGES, and never deletes silently.
  */
 import { candidates, journal, patterns, stimuli, studies, trials } from "./repo";
 import type { Candidate, JournalEntry, PatternRecord, Stimulus, Study, Trial } from "./types";
@@ -31,7 +31,7 @@ export interface AuroraExport {
 export type Section = keyof AuroraExport["data"];
 export const SECTIONS: Section[] = ["journal", "trials", "studies", "stimuli", "candidates", "patterns"];
 
-/** Tüm veriyi (veya seçilen bölümleri) tek bir nesneye toplar. */
+/** Collects all data (or the selected sections) into a single object. */
 export const buildExport = async (sections: Section[] = SECTIONS): Promise<AuroraExport> => {
   const want = new Set(sections);
   const data: AuroraExport["data"] = {
@@ -54,7 +54,7 @@ export const buildExport = async (sections: Section[] = SECTIONS): Promise<Auror
 
 export const exportFilename = (): string => `aurora-${new Date().toISOString().slice(0, 10)}.aurora.json`;
 
-/** Dosyayı indirir (tarayıcı) — mobilde paylaş sayfası açılır. */
+/** Downloads the file (browser) — on mobile, the share sheet opens. */
 export const downloadExport = async (sections?: Section[]): Promise<{ name: string; bytes: number }> => {
   const payload = await buildExport(sections);
   const text = JSON.stringify(payload, null, 2);
@@ -68,7 +68,7 @@ export const downloadExport = async (sections?: Section[]): Promise<{ name: stri
       await nav.share({ files: [file], title: "AURORA" });
       return { name, bytes: blob.size };
     } catch {
-      /* paylaşım iptal edildi → indirmeye düş */
+      /* share cancelled → fall back to download */
     }
   }
 
@@ -87,7 +87,7 @@ export interface ImportResult {
   total: number;
 }
 
-/** Bir JSON metnini doğrular. Geçersizse anlaşılır bir hata fırlatır. */
+/** Validates a JSON text. Throws a clear error if it is invalid. */
 export const parseExport = (text: string): AuroraExport => {
   let parsed: unknown;
   try {
@@ -106,11 +106,11 @@ const KEY_OF: Record<Section, string> = {
 };
 
 /**
- * İçe aktarma — BİRLEŞTİRİR.
+ * Import — MERGES.
  *
- * `overwrite=false` (varsayılan): aynı kimlikli kayıt varsa dokunulmaz, atlanır.
- * `overwrite=true`: gelen kayıt mevcut olanın üzerine yazar.
- * Hiçbir durumda mevcut veriler silinmez.
+ * `overwrite=false` (default): if a record with the same ID exists, it is left untouched and skipped.
+ * `overwrite=true`: the incoming record overwrites the existing one.
+ * Existing data is never deleted.
  */
 export const importData = async (payload: AuroraExport, sections: Section[] = SECTIONS, overwrite = false): Promise<ImportResult> => {
   const repos = { candidates, stimuli, studies, trials, journal, patterns };
@@ -142,7 +142,7 @@ export const importData = async (payload: AuroraExport, sections: Section[] = SE
   return { added, skipped, total: Object.values(added).reduce((x, y) => x + y, 0) };
 };
 
-/** Günlüğü tablo programlarında açmak için CSV. */
+/** CSV export so the journal can be opened in spreadsheet programs. */
 export const journalToCsv = (entries: JournalEntry[]): string => {
   const cols: Array<keyof JournalEntry> = [
     "date", "mood", "energy", "new_opportunity", "positive_interaction", "business_lead",

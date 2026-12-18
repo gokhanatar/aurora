@@ -1,4 +1,4 @@
-/** Sequence Engine — frekans + süre + sıra + tekrar → stimulus fingerprint */
+/** Sequence Engine — frequency + duration + order + repetition → stimulus fingerprint */
 import type { Stimulus, Step, WaveformKind } from "../data/types";
 
 const hash = (s: string): string => {

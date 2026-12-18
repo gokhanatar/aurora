@@ -2,7 +2,7 @@
   "study_id": "AURORA-PILOT-001-S2",
   "set": "validation",
   "stage": 2,
-  "design_rationale": "Doğrulama aşaması. Aşama 1'de en yüksek etkiyi gösteren TEK koşul, sessizlik kontrolüne karşı sınanır. Tek karşılaştırma (k=1) olduğu için Bonferroni cezası yoktur ve d=0.8 için koşul başına 26 deneme %80 güç verir. Koşul kimliği Aşama 1 unblind edildikten SONRA doldurulur; analiz planı bu dosyada önceden dondurulmuştur.",
+  "design_rationale": "Confirmation stage. The SINGLE condition with the largest effect in Stage 1 is tested against the silence control. With a single comparison (k=1) there is no Bonferroni penalty, and 26 trials per condition give 80% power for d=0.8. The condition ID is filled in AFTER Stage 1 is unblinded; the analysis plan is frozen in advance in this file.",
   "primary_outcome": "calm",
   "correction": "none_prespecified",
   "comparisons": 1,
@@ -10,14 +10,14 @@
   "total_trials": 52,
   "target_effect_d": 0.8,
   "power_at_target": 0.80,
-  "exclusion_rules": "Pre veya post puanı eksik olan denemeler dışlanır. Süresinin %80'inden önce kesilen oturumlar dışlanır. Aynı gün ikiden fazla deneme yapılmaz.",
+  "exclusion_rules": "Trials with a missing pre or post rating are excluded. Sessions interrupted before 80% of their duration are excluded. No more than two trials are run on the same day.",
   "conditions": [
     {"condition_id": "X", "type": "stimulus", "sequence": ["AŞAMA 1 KAZANANI"], "durations_s": [600]},
     {"condition_id": "D", "type": "silence_control", "sequence": [0], "durations_s": [600]}
   ],
-  "success_criterion": "p < 0.05 VE |Cohen d| >= 0.5 VE %95 GA sıfırı içermiyor. Bu üçü birden sağlanmadıkça sonuç 'null' veya 'weak_signal' olarak raporlanır.",
+  "success_criterion": "p < 0.05 AND |Cohen d| >= 0.5 AND the 95% CI excludes zero. Unless all three hold, the result is reported as 'null' or 'weak_signal'.",
   "notes": [
-    "Aşama 2 başarısız olursa Aşama 1 bulgusu tesadüf kabul edilir ve aday 'rejected' işaretlenir.",
-    "Aşama 2 başarılı olursa aday 'validated' olur; bu yalnızca bu katılımcı ve bu ölçüt için geçerlidir."
+    "If Stage 2 fails, the Stage 1 finding is treated as chance and the candidate is marked 'rejected'.",
+    "If Stage 2 succeeds, the candidate becomes 'validated'; this holds only for this participant and this criterion."
   ]
 }

@@ -1,79 +1,79 @@
-# AURORA — Deney Protokolü (Preregistration şablonu)
+# AURORA — Experiment Protocol (Preregistration template)
 
-## Temel sorular
-1. Eski uygarlıkların sayı/oran/tekrar yapılarında, tesadüften beklenmeyecek matematiksel düzen var mı? (tarihsel/matematiksel soru)
-2. Bu yapılardan türetilen frekans + sıra + süre protokolleri, kontrol koşullarından ayrılan öznel/fizyolojik etki üretiyor mu? (deneysel soru)
+## Core questions
+1. Do the number/ratio/repetition structures of ancient civilizations show mathematical order beyond what chance would produce? (historical/mathematical question)
+2. Do frequency + order + duration protocols derived from these structures produce subjective/physiological effects that differ from the control conditions? (experimental question)
 
-İki soru **ayrı** raporlanır.
+The two questions are reported **separately**.
 
-## Koşullar (örnek AURORA-PILOT-001)
-| Koşul | İçerik | Süre |
+## Conditions (example: AURORA-PILOT-001)
+| Condition | Content | Duration |
 |---|---|---|
-| A | 432 Hz sine | 10 dk |
-| B | 528 Hz sine | 10 dk |
-| C | 639 Hz sine | 10 dk |
-| D | Sessizlik (kontrol) | 10 dk |
-| E (ops.) | Rastgele frekans (kontrol) | 10 dk |
-| F (ops.) | Ambient müzik (kontrol) | 10 dk |
+| A | 432 Hz sine | 10 min |
+| B | 528 Hz sine | 10 min |
+| C | 639 Hz sine | 10 min |
+| D | Silence (control) | 10 min |
+| E (opt.) | Random frequency (control) | 10 min |
+| F (opt.) | Ambient music (control) | 10 min |
 
-Sekans protokolleri: `A: 432→528→639 / 5-8-13 dk`, `B: 13-8-5 ters`, `C: tek`, `D: rastgele`, `E: sessizlik`.
+Sequence protocols: `A: 432→528→639 / 5-8-13 min`, `B: 13-8-5 reversed`, `C: single`, `D: random`, `E: silence`.
 
-## Randomizasyon & körleme
-- Her oturumda koşul sırası tohumlu (seed) karıştırılır; katılımcı yalnızca "Koşul B" görür.
-- Ses seviyesi tüm koşullarda eşit (gain 0.15, kulaklık).
-- Aynı saat, aynı ortam, kulaklık.
+## Randomization & blinding
+- In each session the condition order is shuffled with a seed; the participant only sees "Condition B".
+- Volume is identical across all conditions (gain 0.15, headphones).
+- Same time of day, same environment, headphones.
 
-## Ölçüm
+## Measurement
 Pre / Post (0–10): energy, calm, focus, motivation, sleepiness, restlessness. `change = post − pre`.
-Fizyolojik (v2): HR, HRV, uyku, hareket, solunum.
+Physiological (v2): HR, HRV, sleep, movement, respiration.
 
 ## Primary / Secondary
-- Primary: `calm_change` (deney başlamadan dondurulur)
+- Primary: `calm_change` (frozen before the experiment starts)
 - Secondary: energy_change, focus_change
 
-## İstatistik
-- Koşul başına ortalama Δ, SD, %95 CI (t), Cohen's d (kontrol D'ye göre), eşleştirilmiş t-testi
-- Çoklu karşılaştırma: Bonferroni (k = koşul − 1)
-- p tek başına başarı kriteri değildir; etki büyüklüğü + CI raporlanır
-- **Discovery seti** → finalist → **Validation seti**; validation geçmeden "keşif" etiketi kalır
+## Statistics
+- Per condition: mean Δ, SD, 95% CI (t), Cohen's d (against control D), paired t-test
+- Multiple comparisons: Bonferroni (k = conditions − 1)
+- p alone is not a success criterion; effect size + CI are reported
+- **Discovery set** → finalist → **Validation set**; until validation passes, the label stays "discovery"
 
-## Güç analizi (ZORUNLU — veri toplamadan önce)
+## Power analysis (MANDATORY — before collecting data)
 
 ```bash
-aurora power --conditions 3 --effect 1.4    # Aşama 1: tarama
-aurora power --conditions 2 --effect 0.8    # Aşama 2: doğrulama
+aurora power --conditions 3 --effect 1.4    # Stage 1: screening
+aurora power --conditions 2 --effect 0.8    # Stage 2: confirmation
 ```
 
-| Tasarım | k | n/koşul | Toplam | MDE | Güç (d=0.8) |
+| Design | k | n/condition | Total | MDE | Power (d=0.8) |
 |---|---:|---:|---:|---:|---:|
-| Aşama 1 tarama (A/B/D) | 2 | 10 | 30 | d≈1.4 | %23 (bilinçli düşük) |
-| Aşama 2 doğrulama (X/D) | 1 | 26 | 52 | d≈0.8 | %80 |
+| Stage 1 screening (A/B/D) | 2 | 10 | 30 | d≈1.4 | 23% (deliberately low) |
+| Stage 2 confirmation (X/D) | 1 | 26 | 52 | d≈0.8 | 80% |
 
-**Neden iki aşama:** 4 koşullu tek aşamalı tasarım d=0.8 için koşul başına 35 deneme
-(toplam 23 saat) ister. İki aşamalı tasarım aynı kararı ~14 saatte verir: önce ucuz tarama,
-sonra yalnızca öne çıkan koşul için tam güçlü doğrulama.
+**Why two stages:** a single-stage design with 4 conditions needs 35 trials per condition for d=0.8
+(23 hours in total). The two-stage design reaches the same decision in ~14 hours: a cheap screening
+first, then a full-power confirmation for the leading condition only.
 
-**Kural:** Yetersiz güçlü çalışma "etki yok" sonucunu **desteklemez**. Aşama 1'de null
-çıkması yalnızca "d≈1.4'ten büyük etki yok" demektir. Her raporda MDE belirtilir.
+**Rule:** an underpowered study does **not support** a "no effect" conclusion. A null result in
+Stage 1 only means "no effect larger than d≈1.4". Every report states the minimum detectable effect (MDE).
 
-Uygulamada bu hesap Deney → Kurulum ekranında canlıdır; %80 altında uyarı gösterilir ve
-güç bilgisi `Study.design` içinde saklanarak Sonuçlar ekranında tekrar gösterilir.
+In the app this calculation is live on the Experiment → Setup screen; below 80% a warning is shown, and
+the power information is stored in `Study.design` and shown again on the Results screen.
 
 ## Preregistration checklist
-- [ ] primary outcome önceden tanımlandı
-- [ ] primary karşılaştırma önceden tanımlandı
-- [ ] randomizasyon tanımlandı
-- [ ] körleme tanımlandı
-- [ ] dışlama kuralları tanımlandı
-- [ ] çoklu karşılaştırma planı tanımlandı
-- [ ] analiz kodu unblind öncesi donduruldu
-- [ ] **güç analizi yapıldı; hedef etki büyüklüğü ve MDE kayıtlı**
+- [ ] primary outcome defined in advance
+- [ ] primary comparison defined in advance
+- [ ] randomization defined
+- [ ] blinding defined
+- [ ] exclusion rules defined
+- [ ] multiple-comparison plan defined
+- [ ] analysis code frozen before unblinding
+- [ ] **power analysis done; target effect size and MDE recorded**
 
-## "Şans" ölçümü (30 gün günlük)
-Önceden tanımlı sayılabilir olaylar: new_opportunity, positive_interaction, business_lead, unexpected_positive_event, goal_completion, social_interaction + mood/energy. Zincir: exposure → mood → behavior → opportunity exposure → observed outcome. Korelasyon ≠ nedensellik.
+## Measuring "luck" (30-day journal)
+Predefined countable events: new_opportunity, positive_interaction, business_lead, unexpected_positive_event, goal_completion, social_interaction + mood/energy. Chain: exposure → mood → behavior → opportunity exposure → observed outcome. Correlation ≠ causation.
 
 ## Chladni
-Gerçek ölçüm kaydı: frekans, levha şekli/boyutu/kalınlığı/malzemesi, sınır koşulu, uyarım noktası/yönü, genlik, sıcaklık, görüntü, fingerprint. Aynı frekans × 5 tekrar → within-frequency similarity; 527/529/530/531 Hz → rezonans süreksizliği; 432 vs 864 → oktav-desen hipotezi.
+Real measurement record: frequency, plate shape/size/thickness/material, boundary condition, excitation point/direction, amplitude, temperature, image, fingerprint. Same frequency × 5 repetitions → within-frequency similarity; 527/529/530/531 Hz → resonance discontinuity; 432 vs 864 → octave-pattern hypothesis.
 
-## Güvenlik
-20–20 000 Hz, gain ≤ 0.2, uzun süreli yüksek SPL yok, tıbbi tedavi iddiası yok.
+## Safety
+20–20 000 Hz, gain ≤ 0.2, no prolonged high SPL, no medical treatment claims.

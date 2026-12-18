@@ -13,7 +13,7 @@ const blank = (date: string): JournalEntry => ({
   unexpected_positive_event: 0, goal_completion: 0, social_interaction: 0, protocolId: null,
 });
 
-/** Etiketli kaydırıcı — uçlarda ne anlama geldiği yazılı, sayı ikincil. */
+/** Labeled slider — the meaning of each end is written out; the number is secondary. */
 const FeelSlider = ({ label, value, onChange, lo, mid, hi }: {
   label: string; value: number; onChange: (v: number) => void; lo: string; mid: string; hi: string;
 }) => (
@@ -29,7 +29,7 @@ const FeelSlider = ({ label, value, onChange, lo, mid, hi }: {
   </div>
 );
 
-/** Sayaç — artı/eksi düğmeli, klavye açmadan. */
+/** Counter — with plus/minus buttons, without opening the keyboard. */
 const Counter = ({ label, value, onChange }: { label: string; value: number; onChange: (v: number) => void }) => (
   <div className="counter">
     <span className="counter-label">{label}</span>
@@ -49,7 +49,7 @@ export const Journal = () => {
   const [metric, setMetric] = useState<keyof Omit<JournalEntry, "date" | "protocolId">>("mood");
   const [saved, setSaved] = useState(false);
   const [tab, setTab] = useState<"today" | "history" | "data">("today");
-  // Aktarım durumu
+  // Transfer state
   const [picked, setPicked] = useState<Section[]>([...SECTIONS]);
   const [overwrite, setOverwrite] = useState(false);
   const [msg, setMsg] = useState<{ kind: "ok" | "err"; text: string } | null>(null);
@@ -73,7 +73,7 @@ export const Journal = () => {
 
   const points = entries.map((e, i) => ({ x: i + 1, y: Number(e[metric]), hl: Boolean(e.protocolId) }));
 
-  /** Maruziyet (gün t) → ertesi gün (t+1) toplam sayılabilir olay. */
+  /** Exposure (day t) → total countable events on the next day (t+1). */
   const corr = useMemo(() => {
     const xs: number[] = [], ys: number[] = [];
     for (let i = 0; i + 1 < entries.length; i++) {
@@ -127,7 +127,7 @@ export const Journal = () => {
         ))}
       </div>
 
-      {/* ---------- BUGÜN ---------- */}
+      {/* ---------- TODAY ---------- */}
       {tab === "today" && (
         <>
           <div className="card">
@@ -164,7 +164,7 @@ export const Journal = () => {
         </>
       )}
 
-      {/* ---------- GEÇMİŞ ---------- */}
+      {/* ---------- HISTORY ---------- */}
       {tab === "history" && (
         <div className="card">
           <div className="row between">
@@ -190,7 +190,7 @@ export const Journal = () => {
         </div>
       )}
 
-      {/* ---------- VERİ AKTARIMI ---------- */}
+      {/* ---------- DATA TRANSFER ---------- */}
       {tab === "data" && (
         <>
           <div className="card">

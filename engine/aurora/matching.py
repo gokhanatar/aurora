@@ -1,13 +1,13 @@
-"""Matching Engine — frekans eşleştirme teknikleri.
+"""Matching Engine — frequency matching techniques.
 
-1. Cent uzaklığı (perde algısı)          cents = 1200·log2(f1/f2)
-2. Oktav eşdeğerliği                      f ~ f·2^k  → octave class
-3. Rasyonel oran eşleştirme               f1/f2 ≈ n/d (Stern–Brocot / sürekli kesir)
-4. Harmonik eşleştirme                    f1 = k·f2 veya ortak harmonik (LCM benzeri)
-5. Spektral tepe eşleştirme               ölçülen tepe ↔ hedef Hz (tolerans cent)
-6. Sekans eşleştirme (DTW)                iki frekans dizisi arasında hizalanmış uzaklık
-7. Desen parmak izi benzerliği            chladni.similarity / mask IoU
-8. Kümeleme                               feature vector → k-means (numpy)
+1. Cent distance (pitch perception)       cents = 1200·log2(f1/f2)
+2. Octave equivalence                     f ~ f·2^k  → octave class
+3. Rational ratio matching                f1/f2 ≈ n/d (Stern–Brocot / continued fraction)
+4. Harmonic matching                      f1 = k·f2 or a shared harmonic (LCM-like)
+5. Spectral peak matching                 measured peak ↔ target Hz (tolerance in cents)
+6. Sequence matching (DTW)                aligned distance between two frequency sequences
+7. Pattern fingerprint similarity         chladni.similarity / mask IoU
+8. Clustering                             feature vector → k-means (numpy)
 """
 from __future__ import annotations
 
@@ -37,7 +37,7 @@ def octave_class(f: float, precision: int = 4) -> float:
 # 3 -------------------------------------------------------------------------
 
 def rational_match(f1: float, f2: float, max_denominator: int = 16, tolerance_cents: float = 8.0) -> dict:
-    """f1/f2 oranına en yakın basit kesir ve cent hatası. Sürekli kesir (Fraction.limit_denominator)."""
+    """Simplest fraction closest to the f1/f2 ratio, and its cent error. Continued fraction (Fraction.limit_denominator)."""
     if f1 <= 0 or f2 <= 0:
         raise ValueError("frequencies must be positive")
     x = f1 / f2
@@ -52,7 +52,7 @@ def rational_match(f1: float, f2: float, max_denominator: int = 16, tolerance_ce
 # 4 -------------------------------------------------------------------------
 
 def harmonic_match(f1: float, f2: float, max_harmonic: int = 16, tolerance_cents: float = 8.0) -> dict:
-    """f1 ≈ k·f2 veya f2 ≈ k·f1; ayrıca en küçük ortak harmonik (p·f1 ≈ q·f2)."""
+    """f1 ≈ k·f2 or f2 ≈ k·f1; also the lowest shared harmonic (p·f1 ≈ q·f2)."""
     best = None
     for p in range(1, max_harmonic + 1):
         for q in range(1, max_harmonic + 1):
@@ -73,7 +73,7 @@ def harmonic_match(f1: float, f2: float, max_harmonic: int = 16, tolerance_cents
 # 5 -------------------------------------------------------------------------
 
 def spectral_match(peaks: list[tuple[float, float]], targets: list[float], tolerance_cents: float = 15.0) -> list[dict]:
-    """Ölçülen (hz, mag) tepeleri hedef frekanslarla eşler; her hedef için en yakın tepe."""
+    """Matches measured (hz, mag) peaks to target frequencies; the nearest peak for each target."""
     out = []
     for t in targets:
         cand = [(cents(p, t), p, m) for p, m in peaks if p > 0]
@@ -89,7 +89,7 @@ def spectral_match(peaks: list[tuple[float, float]], targets: list[float], toler
 # 6 -------------------------------------------------------------------------
 
 def dtw_distance(seq_a: list[float], seq_b: list[float], metric: str = "cents") -> float:
-    """Dynamic Time Warping — farklı uzunluktaki iki frekans dizisi arasında hizalanmış uzaklık."""
+    """Dynamic Time Warping — aligned distance between two frequency sequences of different lengths."""
     if not seq_a or not seq_b:
         return float("inf")
     def d(x: float, y: float) -> float:
@@ -108,7 +108,7 @@ def dtw_distance(seq_a: list[float], seq_b: list[float], metric: str = "cents") 
 
 
 def interval_profile(seq: list[float]) -> list[float]:
-    """Sekansın 'gramer'i: ardışık geçişlerin cent değerleri (işaretli)."""
+    """The sequence's 'grammar': cent values of consecutive transitions (signed)."""
     return [round(1200 * log2(b / a), 3) if a > 0 and b > 0 else 0.0 for a, b in zip(seq, seq[1:])]
 
 

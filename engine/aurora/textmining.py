@@ -1,7 +1,7 @@
-"""Number Mining Engine (v2 iskeleti) — düz metinden sayı, tekrar ve oran çıkarımı.
+"""Number Mining Engine (v2 skeleton) — extracts numbers, repetitions and ratios from plain text.
 
-PDF/OCR bu sürümde yok; girdi düz metindir. Çıkan her sayı 'counted' veya 'explicit' etiketiyle
-kaydedilir; yorum eklenmez.
+No PDF/OCR in this version; the input is plain text. Every extracted number is recorded with a
+'counted' or 'explicit' label; no interpretation is added.
 """
 from __future__ import annotations
 
@@ -51,7 +51,7 @@ def mine(text: str) -> dict:
 
 
 def shuffled_baseline(text: str, seed: int = 0, trials: int = 50) -> dict:
-    """Gerçek metindeki oran eşleşme sayısını, sayıları karıştırılmış metinle karşılaştırır."""
+    """Compares the number of ratio matches in the real text against a text with shuffled numbers."""
     import random
     nums = [n for n in set(explicit_numbers(text)) if 0 < n < 10000][:60]
     real = len(match_reference_ratios(nums))

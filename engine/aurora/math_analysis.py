@@ -1,6 +1,6 @@
-"""Matematiksel özellikler: sayı teorisi, oranlar, cent uzaklığı, nota eşleme.
+"""Mathematical properties: number theory, ratios, cent distance, note mapping.
 
-Bu modül yalnızca *tanımlayıcı* özellik üretir; tarihsel ya da terapötik iddia taşımaz.
+This module produces *descriptive* features only; it makes no historical or therapeutic claims.
 """
 from __future__ import annotations
 
@@ -8,7 +8,7 @@ from math import log2
 
 from .models import FrequencyAnalysis, RatioFeature
 
-# Antik Yunan müzik teorisinde belgelenmiş oranlar (Pisagorcu gelenek, Platon Timaios).
+# Ratios documented in ancient Greek music theory (Pythagorean tradition, Plato's Timaeus).
 REFERENCE_RATIOS: dict[str, tuple[int, int]] = {
     "unison": (1, 1),
     "octave": (2, 1),
@@ -64,7 +64,7 @@ def digital_root(n: int) -> int:
 
 
 def octave_reduce(freq: float, low: float = 1.0) -> float:
-    """freq'i [low, 2*low) aralığına oktav kaydırarak indirger."""
+    """Reduces freq into the [low, 2*low) range by octave shifting."""
     if freq <= 0:
         raise ValueError("frequency must be positive")
     while freq < low:
@@ -75,7 +75,7 @@ def octave_reduce(freq: float, low: float = 1.0) -> float:
 
 
 def cents(a: float, b: float) -> float:
-    """a ile b arasındaki mutlak perde farkı (cent)."""
+    """Absolute pitch difference between a and b (cents)."""
     if a <= 0 or b <= 0:
         raise ValueError("frequencies must be positive")
     return abs(1200.0 * log2(a / b))
@@ -87,7 +87,7 @@ def nearest_note(freq: float, a4: float = 440.0) -> str:
 
 
 def reference_ratio_features(freq: float, base: float = 1.0) -> tuple[RatioFeature, ...]:
-    """Oktav indirgenmiş frekansın referans oranlara cent uzaklığı (küçükten büyüğe)."""
+    """Cent distance of the octave-reduced frequency to the reference ratios (ascending)."""
     f = octave_reduce(freq / base)
     feats = []
     for label, (n, d) in REFERENCE_RATIOS.items():
@@ -124,7 +124,7 @@ def analyze_frequency(freq: float) -> FrequencyAnalysis:
 
 def derive_frequency(base_hz: float, numerator: int, denominator: int,
                      lo: float = AUDIBLE_LO, hi: float = AUDIBLE_HI) -> float:
-    """base × n/d, sonra duyulabilir aralığa oktav kaydırma."""
+    """base × n/d, then an octave shift into the audible range."""
     if base_hz <= 0 or numerator <= 0 or denominator <= 0:
         raise ValueError("all inputs must be positive")
     f = base_hz * numerator / denominator
@@ -136,13 +136,13 @@ def derive_frequency(base_hz: float, numerator: int, denominator: int,
 
 
 def frequency_family(base_hz: float, ratios: dict[str, tuple[int, int]] | None = None) -> dict[str, float]:
-    """Bir taban frekanstan referans oranlarla frekans ailesi üretir (ör. 432 → 648, 576, 864)."""
+    """Builds a frequency family from a base frequency using the reference ratios (e.g. 432 → 648, 576, 864)."""
     ratios = ratios or REFERENCE_RATIOS
     return {label: derive_frequency(base_hz, n, d) for label, (n, d) in ratios.items()}
 
 
 def ratios_between(numbers: list[int]) -> list[tuple[int, int, int, int]]:
-    """Sayı listesindeki tüm çiftler için sadeleştirilmiş oranlar: (a, b, num, den)."""
+    """Reduced ratios for every pair in the number list: (a, b, num, den)."""
     from math import gcd
     out = []
     for i, a in enumerate(numbers):
@@ -156,7 +156,7 @@ def ratios_between(numbers: list[int]) -> list[tuple[int, int, int, int]]:
 
 
 def match_reference_ratios(numbers: list[int], tolerance_cents: float = 8.0) -> list[dict]:
-    """Sayı çiftlerinden çıkan oranların referans oranlara yakınlığı (oktav indirgenmiş)."""
+    """Proximity of the ratios from number pairs to the reference ratios (octave-reduced)."""
     matches = []
     for a, b, num, den in ratios_between(numbers):
         x = octave_reduce(num / den)

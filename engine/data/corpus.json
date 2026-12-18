@@ -1,5 +1,5 @@
 {
-  "_note": "AURORA ana veri seti. evidence_level: direct (kaynakta açıkça geçer) | derived (belgelenmiş ilişkiden matematiksel türev) | interpretive (sonraki yorum) | speculative (birincil kaynak desteği olmayan modern iddia). extraction: explicit (metinde yazılı) | counted (sayılarak) | computed (hesaplanmış). Hiçbir kayıt 'Hz' iddiası taşımaz; Hz dönüşümü corpus.candidates() ile 'derived' olarak yapılır.",
+  "_note": "AURORA core dataset. evidence_level: direct (stated explicitly in the source) | derived (mathematical derivative of a documented relationship) | interpretive (later interpretation) | speculative (modern claim with no primary-source support). extraction: explicit (written in the text) | counted (by counting) | computed (calculated). No record carries an 'Hz' claim; conversion to Hz is done by corpus.candidates() and labeled 'derived'.",
   "sources": [
     {
       "source_id": "GRK-PYTH",

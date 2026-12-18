@@ -1,15 +1,15 @@
-/** Gerçek rastgele frekans üretimi.
+/** Truly random frequency generation.
  *
- * "Pure random": hiçbir listeden, hazır kümeden ya da tohumdan seçim yapılmaz.
- * `crypto.getRandomValues` ile kriptografik kalitede rastgelelik kullanılır —
- * `Math.random()` gibi tahmin edilebilir bir üretece dayanmaz ve tekrarlanamaz.
+ * "Pure random": nothing is picked from a list, a preset set or a seed.
+ * Cryptographic-quality randomness comes from `crypto.getRandomValues` —
+ * it does not rely on a predictable generator such as `Math.random()` and cannot be reproduced.
  *
- * Üretilen sayı tam sayıya yuvarlanmaz: 417.382 Hz gibi ondalıklı değerler çıkar.
- * Bu kasıtlıdır — "özel sayı" ön yargısını (432, 528 gibi) tamamen dışarıda bırakır.
+ * The generated number is not rounded to an integer: values come out fractional, e.g. 417.382 Hz.
+ * This is deliberate — it fully excludes the "special number" bias (432, 528 and the like).
  */
 import { SPECTRUM_HI, SPECTRUM_LO } from "./math";
 
-/** [0,1) aralığında kriptografik rastgele sayı. */
+/** Cryptographically random number in [0,1). */
 const rand01 = (): number => {
   if (typeof crypto !== "undefined" && crypto.getRandomValues) {
     const buf = new Uint32Array(1);
@@ -22,11 +22,11 @@ const rand01 = (): number => {
 export type RandomScale = "log" | "linear";
 
 /**
- * Aralıkta tek bir rastgele frekans.
+ * A single random frequency within the range.
  *
- * `log` ölçek varsayılandır: insan işitmesi logaritmiktir, bu yüzden 20–20 000 Hz
- * aralığında düz (linear) çekim sayıların %90'ını tiz bölgeye yığar. Log çekim
- * her oktava eşit şans verir.
+ * The `log` scale is the default: human hearing is logarithmic, so a flat (linear) draw over
+ * 20–20 000 Hz piles 90% of the values into the treble region. A log draw gives
+ * every octave an equal chance.
  */
 export const randomFrequency = (lo = SPECTRUM_LO, hi = SPECTRUM_HI, scale: RandomScale = "log", decimals = 3): number => {
   const a = Math.max(SPECTRUM_LO, Math.min(lo, hi));
@@ -38,7 +38,7 @@ export const randomFrequency = (lo = SPECTRUM_LO, hi = SPECTRUM_HI, scale: Rando
   return Math.round(v * f) / f;
 };
 
-/** Birden fazla rastgele frekans (birbirinden bağımsız, sıralı döndürülür). */
+/** Multiple random frequencies (mutually independent, returned sorted). */
 export const randomFrequencies = (count: number, lo?: number, hi?: number, scale: RandomScale = "log", decimals = 3): number[] =>
   Array.from({ length: Math.max(1, Math.min(16, Math.trunc(count))) }, () => randomFrequency(lo, hi, scale, decimals)).sort((x, y) => x - y);
 

@@ -1,4 +1,4 @@
-/** Discovery — evrimsel arama + anomali. AI hakem değil; yalnızca ADAY üretir (candidate). */
+/** Discovery — evolutionary search + anomaly detection. The AI is not a judge; it only produces CANDIDATES (candidate). */
 import { AUDIBLE_HI, AUDIBLE_LO, analyzeFrequency } from "./math";
 import { mathematicalScore } from "./scoring";
 

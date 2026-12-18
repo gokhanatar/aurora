@@ -1,4 +1,4 @@
-/** Exploratory score — şeffaf ağırlıklar. Terapötik/metafizik kanıt DEĞİLDİR. */
+/** Exploratory score — transparent weights. It is NOT therapeutic/metaphysical evidence. */
 import { analyzeFrequency } from "./math";
 import type { CorpusNumber, EvidenceLevel } from "../data/types";
 

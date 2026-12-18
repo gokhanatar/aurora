@@ -13,7 +13,7 @@ import { ChladniCanvas, SpectrumCanvas, WaveformCanvas } from "../components/Viz
 const PRESETS = [174, 285, 396, 417, 432, 528, 639, 741, 852, 963];
 const WAVES: WaveformKind[] = ["sine", "triangle", "square", "sawtooth"];
 
-/** Listedeki bir frekans satırı. Metin olarak tutulur ki yazarken serbestçe düzenlenebilsin. */
+/** A frequency row in the list. Kept as text so it can be edited freely while typing. */
 interface Row {
   id: string;
   text: string;
@@ -40,9 +40,9 @@ export const Home = ({ hz, setHz, onAnalyze }: { hz: number; setHz: (v: number) 
   const [wave, setWave] = useState<WaveformKind>("sine");
   const [amp, setAmp] = useState(0.15);
   const [playing, setPlaying] = useState(audio.playing);
-  /** Analiz ve görsellerin gösterdiği satır (varsayılan: ilk açık satır). */
+  /** The row shown by the analysis and visuals (default: the first unmuted row). */
   const [focusId, setFocusId] = useState<string | null>(null);
-  // Rastgele üretici
+  // Random generator
   const [rndOpen, setRndOpen] = useState(false);
   const [rndCount, setRndCount] = useState(3);
   const [rndLo, setRndLo] = useState(100);
@@ -58,12 +58,12 @@ export const Home = ({ hz, setHz, onAnalyze }: { hz: number; setHz: (v: number) 
   const focus = active.find((r) => r.id === focusId) ?? active[0] ?? null;
   const focusHz = focus?.hz ?? 0;
 
-  /** Çalarken liste değişirse ses anında güncellenir — durdurup başlatmak gerekmez. */
+  /** If the list changes during playback, the audio updates immediately — no need to stop and restart. */
   useEffect(() => {
     if (playing) audio.setLayers(active.map((r) => ({ id: r.id, hz: r.hz, waveform: wave, level: 1, muted: false })));
   }, [active, wave, playing]);
 
-  /** Seçili frekansı Analiz ekranıyla paylaş. */
+  /** Share the selected frequency with the Analyze screen. */
   useEffect(() => {
     if (focusHz > 0 && focusHz !== hz) setHz(focusHz);
   }, [focusHz]);
@@ -88,7 +88,7 @@ export const Home = ({ hz, setHz, onAnalyze }: { hz: number; setHz: (v: number) 
   const remove = (id: string) => setRows((rs) => (rs.length > 1 ? rs.filter((r) => r.id !== id) : rs));
   const add = () => setRows((rs) => [...rs, newRow("")]);
 
-  /** Hazır frekans çipi: listede yoksa ekler, varsa çıkarır. */
+  /** Preset frequency chip: adds it if it is not in the list, removes it if it is. */
   const togglePreset = (p: number) =>
     setRows((rs) => {
       const hit = rs.find((r) => parseHz(r.text) === p);
@@ -111,7 +111,7 @@ export const Home = ({ hz, setHz, onAnalyze }: { hz: number; setHz: (v: number) 
 
   return (
     <div>
-      {/* ---------- FREKANS LİSTESİ ---------- */}
+      {/* ---------- FREQUENCY LIST ---------- */}
       <div className="card accent">
         <div className="row between">
           <h3 style={{ margin: 0 }}>{t("home.frequencies")}</h3>
@@ -198,7 +198,7 @@ export const Home = ({ hz, setHz, onAnalyze }: { hz: number; setHz: (v: number) 
         <Warn k="warnings.safety" />
       </div>
 
-      {/* ---------- İNCE AYAR ---------- */}
+      {/* ---------- FINE TUNING ---------- */}
       {focus && (
         <div className="card">
           <div className="row between">
@@ -221,7 +221,7 @@ export const Home = ({ hz, setHz, onAnalyze }: { hz: number; setHz: (v: number) 
         </div>
       )}
 
-      {/* ---------- ANALİZ ---------- */}
+      {/* ---------- ANALYSIS ---------- */}
       {a && s && (
         <div className="card">
           <div className="row between">
@@ -242,7 +242,7 @@ export const Home = ({ hz, setHz, onAnalyze }: { hz: number; setHz: (v: number) 
         </div>
       )}
 
-      {/* ---------- GÖRSELLEŞTİRME ---------- */}
+      {/* ---------- VISUALIZATION ---------- */}
       <div className="card">
         <h3><LabelInfo text={t("home.waveform")} term="waveform" /></h3>
         <WaveformCanvas hz={focusHz} />

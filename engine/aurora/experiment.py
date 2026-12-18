@@ -1,4 +1,4 @@
-"""Experiment Engine — randomizasyon, körleme, trial kaydı, preregistration."""
+"""Experiment Engine — randomization, blinding, trial logging, preregistration."""
 from __future__ import annotations
 
 import csv
@@ -23,7 +23,7 @@ PREREG_KEYS = (
 
 
 def blinded_labels(condition_ids: list[str], seed: int) -> dict[str, str]:
-    """Gerçek koşul → katılımcıya gösterilen anonim etiket (A, B, C…)."""
+    """Real condition → anonymous label shown to the participant (A, B, C…)."""
     rng = random.Random(seed ^ 0x5EED)
     letters = [chr(ord("A") + i) for i in range(len(condition_ids))]
     rng.shuffle(letters)
@@ -38,7 +38,7 @@ def randomized_order(condition_ids: list[str], seed: int) -> list[str]:
 
 
 def latin_square_orders(condition_ids: list[str]) -> list[list[str]]:
-    """Sıra etkisini dengelemek için döngüsel Latin kare."""
+    """Cyclic Latin square to counterbalance order effects."""
     n = len(condition_ids)
     return [[condition_ids[(i + j) % n] for j in range(n)] for i in range(n)]
 
